@@ -1337,3 +1337,52 @@ html[data-theme="dark"] {
     background-color: var(--color-seal);
     color: var(--color-on-seal);
 }
+/* ==========================================================
+ * 站点标题下方：一言打字机（句子——人名）
+ * ========================================================== */
+
+.site-typewriter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    margin: 0.5rem auto 0;
+    padding: 0 0.25rem;
+    min-height: 1.4em;
+    max-width: min(92vw, 32rem);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-text-chrome);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.site-typewriter-text {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-typewriter-caret {
+    flex: none;
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin-left: 2px;
+    background-color: var(--color-text-chrome);
+    animation: site-tw-blink 0.9s steps(1) infinite;
+}
+
+@keyframes site-tw-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-typewriter-caret {
+        animation: none;
+    }
+}
