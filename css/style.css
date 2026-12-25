@@ -1,0 +1,1339 @@
+@import url('/fonts/lxgw-wenkai/lxgwwenkai-regular.css');
+@import url('/fonts/lxgw-wenkai/lxgwwenkai-bold.css');
+@import url('/fonts/jetbrains-mono/index.css');
+@import url('/fonts/jetbrains-mono/700.css');
+@import url('/fonts/ma-shan-zheng/400.css');
+@import url('/fonts/fontawesome/css/all.min.css');
+
+/* ==========================================================
+ * 站点自定义样式（本地文件）
+ * 统一界面字体：
+ *   中文 -> 霞鹜文楷（LXGW WenKai）
+ *   英文 -> JetBrains Mono
+ * 说明：woff2 字体已自托管在 source/fonts/（访客也能看到同款字体）；
+ *   本机若已装「霞鹜文楷 GB / JetBrainsMono NF」会优先使用本地版。
+ * ========================================================== */
+
+:root {
+    /* 界面字体栈：英文 JetBrains Mono 在前，中文 霞鹜文楷 兜底 */
+    --lxgw-ui-font:
+        'JetBrains Mono', 'JetBrainsMono NF', 'JetBrainsMono NL NF',
+        'JetBrainsMono Nerd Font', 'JetBrainsMonoNL Nerd Font',
+        'LXGW WenKai GB', '霞鹜文楷 GB', 'LXGW WenKai', '霞鹜文楷',
+        'Noto Serif SC', 'SimSun', ui-monospace, monospace;
+
+    /* 代码字体栈：使用等宽变体 */
+    --lxgw-code-font:
+        'JetBrains Mono', 'JetBrainsMono NFM', 'JetBrainsMono NL NFM',
+        'JetBrainsMono Nerd Font Mono', 'JetBrainsMonoNL Nerd Font Mono',
+        'LXGW WenKai Mono GB', '霞鹜文楷等宽 GB',
+        'LXGW WenKai GB', '霞鹜文楷 GB', 'LXGW WenKai', '霞鹜文楷', monospace;
+}
+
+/* 覆盖 shiro 主题的字体变量，让全站统一 */
+:root,
+:lang(zh),
+:lang(zh-Hans),
+:lang(zh-Hant),
+:lang(zh-CN),
+:lang(zh-TW),
+:lang(zh-HK),
+:lang(ja) {
+    --font-sans: var(--lxgw-ui-font);
+    --font-serif: var(--lxgw-ui-font);
+    --font-title: var(--lxgw-ui-font);
+    --font-eng: var(--lxgw-ui-font);
+    --font-code: var(--lxgw-code-font);
+}
+
+/* 正文 / 标题 / 按钮 / 输入框统一使用界面字体栈 */
+html,
+body {
+    font-family: var(--lxgw-ui-font);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* 代码块使用等宽字体栈 */
+pre,
+code,
+kbd,
+samp {
+    font-family: var(--lxgw-code-font);
+}
+
+/*
+ * 自托管字体说明（已启用，见文件顶部的 @import）：
+ *   source/fonts/lxgw-wenkai/    霞鹜文楷 400 + 700（按 unicode-range 分块）
+ *   source/fonts/jetbrains-mono/ JetBrains Mono 400 + 700（拉丁 / 拉丁扩展等）
+ * 字体文件来自 npm 包 lxgw-wenkai-webfont@1.7.0 与
+ * @fontsource/jetbrains-mono@5.1.0，均为 woff2 + font-display: swap。
+ */
+
+/* ==========================================================
+ * 代码框美化（Mac 风格窗口）
+ * 参考：sviptzk/StaticFile_HEXO butterfly 的 macWhite / macblack
+ *   亮色 -> macWhite（浅灰底、#eee 工具栏、#999 行号）
+ *   暗色 -> macblack（统一 #131314 底、#00090a 边框、立体阴影（无毛玻璃/泛光）；仅圆点保留红黄绿）
+ * ========================================================== */
+
+:root {
+    --mac-code-bg: #f3f3f3;
+    --mac-code-bar-bg: #eee;
+    --mac-code-bar-text: #8a8f98;
+    --mac-code-gutter-bg: #f3f3f3;
+    --mac-code-gutter-text: #999;
+    --mac-code-text: #4b5563;
+    --mac-code-border: rgba(0, 0, 0, 0.08);
+    --mac-code-shadow:
+        0 1px 2px rgba(16, 24, 40, 0.06),
+        0 8px 20px rgba(16, 24, 40, 0.1),
+        0 18px 36px -12px rgba(16, 24, 40, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    --mac-code-bar-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+html[data-theme="dark"] {
+    --mac-code-bg: #131314;
+    --mac-code-bar-bg: #131314;
+    --mac-code-bar-text: #cfcfcf;
+    --mac-code-gutter-bg: #131314;
+    --mac-code-gutter-text: #d3d3d3;
+    --mac-code-text: #f8f8f2;
+    --mac-code-border: #00090a;
+    --mac-code-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.5),
+        0 14px 30px rgba(0, 0, 0, 0.45),
+        0 28px 54px -18px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --mac-code-bar-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* 窗口容器 */
+.prose-shiro .highlight {
+    position: relative;
+    margin: 1.75rem 0;
+    padding: 0;
+    overflow-x: auto;
+    border: 1px solid var(--mac-code-border);
+    border-radius: 10px;
+    background-color: var(--mac-code-bg);
+    color: var(--mac-code-text);
+    box-shadow: var(--mac-code-shadow);
+}
+
+/* 顶部窗口栏 + 红黄绿三个圆点（伪元素，不需要改 HTML） */
+.prose-shiro .highlight::before {
+    content: "";
+    display: block;
+    position: sticky;
+    left: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 1.9rem;
+    border-bottom: 1px solid var(--mac-code-border);
+    background-color: var(--mac-code-bar-bg);
+    background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2780%25%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FBBCBC%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23F07C7C%27%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%273%27%20stdDeviation%3D%273%27%20flood-color%3D%27%23C73B3B%27%20flood-opacity%3D%270.45%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23s%29%27%2F%3E%3Cpath%20d%3D%27M38%2038%20L62%2062%20M62%2038%20L38%2062%27%20stroke%3D%27%237E1E1E%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2780%25%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FBE6B4%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23F0CE82%27%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%273%27%20stdDeviation%3D%273%27%20flood-color%3D%27%23C29A3D%27%20flood-opacity%3D%270.45%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23s%29%27%2F%3E%3Cpath%20d%3D%27M37%2050%20L63%2050%27%20stroke%3D%27%238E6A1A%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2780%25%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23B9E6B2%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2386CE7F%27%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%273%27%20stdDeviation%3D%273%27%20flood-color%3D%27%233E8A3A%27%20flood-opacity%3D%270.45%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23s%29%27%2F%3E%3Cpath%20d%3D%27M55%2045%20L71%2029%20L71%2045%20Z%27%20fill%3D%27%231F5C1B%27%2F%3E%3Cpath%20d%3D%27M45%2055%20L29%2071%20L29%2055%20Z%27%20fill%3D%27%231F5C1B%27%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-size: 0.95rem 0.95rem, 0.95rem 0.95rem, 0.95rem 0.95rem;
+    background-position: 0.7rem 50%, 1.9rem 50%, 3.1rem 50%;
+    box-shadow: var(--mac-code-bar-shadow);
+}
+
+/* 有 figcaption 标题时，隐藏独立窗口栏，让标题栏自带圆点 */
+.prose-shiro .highlight:has(figcaption)::before {
+    display: none;
+}
+
+.prose-shiro .highlight figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--mac-code-border);
+    background-color: var(--mac-code-bar-bg);
+    color: var(--mac-code-bar-text);
+    box-shadow: var(--mac-code-bar-shadow);
+    font-size: 0.75rem;
+    line-height: 1.1;
+}
+
+.prose-shiro .highlight figcaption::before {
+    content: "";
+    flex: none;
+    width: 2.85rem;
+    height: 0.9rem;
+    background-repeat: no-repeat;
+    background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2780%25%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FBBCBC%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23F07C7C%27%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%273%27%20stdDeviation%3D%273%27%20flood-color%3D%27%23C73B3B%27%20flood-opacity%3D%270.45%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23s%29%27%2F%3E%3Cpath%20d%3D%27M38%2038%20L62%2062%20M62%2038%20L38%2062%27%20stroke%3D%27%237E1E1E%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2780%25%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FBE6B4%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23F0CE82%27%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%273%27%20stdDeviation%3D%273%27%20flood-color%3D%27%23C29A3D%27%20flood-opacity%3D%270.45%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23s%29%27%2F%3E%3Cpath%20d%3D%27M37%2050%20L63%2050%27%20stroke%3D%27%238E6A1A%27%20stroke-width%3D%279%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20cx%3D%2734%25%27%20cy%3D%2728%25%27%20r%3D%2780%25%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23B9E6B2%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2386CE7F%27%2F%3E%3C%2FradialGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-40%25%27%20y%3D%27-40%25%27%20width%3D%27180%25%27%20height%3D%27180%25%27%3E%3CfeDropShadow%20dx%3D%270%27%20dy%3D%273%27%20stdDeviation%3D%273%27%20flood-color%3D%27%233E8A3A%27%20flood-opacity%3D%270.45%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27url%28%23g%29%27%20filter%3D%27url%28%23s%29%27%2F%3E%3Cpath%20d%3D%27M55%2045%20L71%2029%20L71%2045%20Z%27%20fill%3D%27%231F5C1B%27%2F%3E%3Cpath%20d%3D%27M45%2055%20L29%2071%20L29%2055%20Z%27%20fill%3D%27%231F5C1B%27%2F%3E%3C%2Fsvg%3E");
+    background-size: 0.8rem 0.8rem, 0.8rem 0.8rem, 0.8rem 0.8rem;
+    background-position: 0.05rem 50%, 1rem 50%, 1.95rem 50%;
+}
+
+.prose-shiro .highlight figcaption a {
+    color: var(--mac-code-bar-text);
+}
+
+/* 行号列 + 代码区 */
+.prose-shiro .highlight table {
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.prose-shiro .highlight td {
+    padding: 0;
+    border: 0;
+}
+
+.prose-shiro .highlight td.gutter {
+    width: 2.75rem;
+    min-width: 2.75rem;
+    border-right: 1px solid var(--mac-code-border);
+    background-color: var(--mac-code-gutter-bg);
+    color: var(--mac-code-gutter-text);
+    text-align: right;
+    user-select: none;
+}
+
+.prose-shiro .highlight td.gutter pre {
+    margin: 0;
+    padding: 0.85rem 0.7rem 0.85rem 0.5rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+}
+
+.prose-shiro .highlight td.code pre,
+.prose-shiro .highlight pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: transparent;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+/* ==========================================================
+ * 代码高亮主题：Atom One Light（亮色）/ Atom One Dark（暗色）
+ * 只影响语法 token 颜色，代码框底色/边框/阴影沿用 macWhite / macblack
+ * ========================================================== */
+
+:root {
+    --hl-text: #383a42;
+    --hl-comment: #a0a1a7;
+    --hl-keyword: #a626a4;
+    --hl-string: #50a14f;
+    --hl-number: #986801;
+    --hl-function: #4078f2;
+    --hl-type: #c18401;
+    --hl-variable: #e45649;
+    --hl-tag: #e45649;
+    --hl-attr: #986801;
+    --hl-op: #0184bc;
+    --hl-meta: #383a42;
+    --hl-add: #50a14f;
+    --hl-add-bg: rgba(80, 161, 79, 0.12);
+    --hl-del: #e45649;
+    --hl-del-bg: rgba(228, 86, 73, 0.12);
+}
+
+html[data-theme="dark"] {
+    --hl-text: #abb2bf;
+    --hl-comment: #5c6370;
+    --hl-keyword: #c678dd;
+    --hl-string: #98c379;
+    --hl-number: #d19a66;
+    --hl-function: #61afef;
+    --hl-type: #e5c07b;
+    --hl-variable: #e06c75;
+    --hl-tag: #e06c75;
+    --hl-attr: #d19a66;
+    --hl-op: #56b6c2;
+    --hl-meta: #abb2bf;
+    --hl-add: #98c379;
+    --hl-add-bg: rgba(152, 195, 121, 0.12);
+    --hl-del: #e06c75;
+    --hl-del-bg: rgba(224, 108, 117, 0.14);
+}
+
+/* 基础文字色 */
+.prose-shiro .highlight {
+    color: var(--hl-text);
+}
+
+/* 注释 */
+.prose-shiro .highlight .comment,
+.prose-shiro .highlight .quote {
+    color: var(--hl-comment);
+    font-style: italic;
+}
+
+/* 关键字 */
+.prose-shiro .highlight .keyword,
+.prose-shiro .highlight .meta-keyword {
+    color: var(--hl-keyword);
+}
+
+/* 常量 / 字面量 */
+.prose-shiro .highlight .literal {
+    color: var(--hl-number);
+}
+
+/* 选择器 / 标签 */
+.prose-shiro .highlight .selector-tag,
+.prose-shiro .highlight .section,
+.prose-shiro .highlight .link {
+    color: var(--hl-tag);
+}
+
+/* 字符串 */
+.prose-shiro .highlight .string,
+.prose-shiro .highlight .doctag,
+.prose-shiro .highlight .template-tag,
+.prose-shiro .highlight .template-variable,
+.prose-shiro .highlight .regexp,
+.prose-shiro .highlight .meta-string {
+    color: var(--hl-string);
+}
+
+/* 属性 */
+.prose-shiro .highlight .attr,
+.prose-shiro .highlight .attribute {
+    color: var(--hl-attr);
+}
+
+/* 数字 / 符号 */
+.prose-shiro .highlight .number,
+.prose-shiro .highlight .symbol,
+.prose-shiro .highlight .bullet {
+    color: var(--hl-number);
+}
+
+/* 函数名 / 名称 */
+.prose-shiro .highlight .title,
+.prose-shiro .highlight .name,
+.prose-shiro .highlight .selector-id,
+.prose-shiro .highlight .selector-class {
+    color: var(--hl-function);
+}
+
+/* 类 / 类型 / 内置 */
+.prose-shiro .highlight .built_in,
+.prose-shiro .highlight .builtin-name,
+.prose-shiro .highlight .type,
+.prose-shiro .highlight .class .title {
+    color: var(--hl-type);
+}
+
+/* 参数 / 运算符 / 标点 */
+.prose-shiro .highlight .params,
+.prose-shiro .highlight .punctuation {
+    color: var(--hl-text);
+}
+
+.prose-shiro .highlight .operator {
+    color: var(--hl-op);
+}
+
+/* 变量 / 标签 / meta */
+.prose-shiro .highlight .variable {
+    color: var(--hl-variable);
+}
+
+.prose-shiro .highlight .tag {
+    color: var(--hl-tag);
+}
+
+.prose-shiro .highlight .meta {
+    color: var(--hl-meta);
+}
+
+/* diff 增删 */
+.prose-shiro .highlight .addition {
+    color: var(--hl-add);
+    background-color: var(--hl-add-bg);
+}
+
+.prose-shiro .highlight .deletion {
+    color: var(--hl-del);
+    background-color: var(--hl-del-bg);
+}
+
+.prose-shiro .highlight .emphasis {
+    font-style: italic;
+}
+
+.prose-shiro .highlight .strong {
+    font-weight: 600;
+}
+
+/* 复制按钮、语言标签放进窗口栏 */
+.highlight-wrapper > .copy-btn {
+    top: 0.33rem;
+    right: 0.4rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--mac-code-bar-text);
+    box-shadow: none;
+}
+
+.highlight-wrapper > .copy-btn:hover,
+.highlight-wrapper > .copy-btn:focus-visible {
+    border: 0;
+    background-color: rgba(127, 127, 127, 0.18);
+    color: var(--mac-code-bar-text);
+}
+
+.highlight-wrapper > .copy-btn.copied {
+    border: 0;
+    color: #27c93f;
+}
+
+.highlight-wrapper > .code-lang {
+    top: 0.5rem;
+    right: 2.1rem;
+    bottom: auto;
+    color: var(--mac-code-bar-text);
+    font-family: var(--lxgw-code-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================
+ * 友情链接页（/links）—— 卡组式友链展示
+ * 参考 blog.liushen.fun/link 的布局，配色/圆角/边框贴合本站纸感风格
+ * ========================================================== */
+
+/* 顶部介绍 + 统计条 */
+.prose-shiro .links-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1.05rem 1.2rem;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 14px;
+    background:
+        radial-gradient(420px circle at 12% 0%, color-mix(in srgb, var(--color-seal) 9%, transparent), transparent 72%),
+        var(--color-bg-inset);
+}
+
+.prose-shiro .links-hero-desc {
+    margin: 0;
+    text-indent: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--color-text-body);
+}
+
+.prose-shiro .links-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.prose-shiro .links-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.68rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background-color: var(--color-paper);
+    color: var(--color-text-chrome);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.prose-shiro .links-badge:hover {
+    border-color: var(--color-seal);
+    color: var(--color-seal);
+    text-decoration: none;
+}
+
+.prose-shiro .links-badge-link {
+    border-color: color-mix(in srgb, var(--color-seal) 40%, var(--color-border-strong));
+    background-color: color-mix(in srgb, var(--color-seal) 8%, var(--color-paper));
+    color: var(--color-seal);
+}
+
+/* 分组标题 */
+.prose-shiro .friend-group {
+    margin: 1.5rem 0 2.25rem;
+}
+
+.prose-shiro .friend-group-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.prose-shiro .friend-group-title {
+    margin: 0;
+    padding: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-text-heading);
+}
+
+.prose-shiro .friend-group-desc {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    text-indent: 0;
+    font-size: 0.84rem;
+    color: var(--color-text-chrome);
+}
+
+.prose-shiro .friend-group-badge {
+    flex: none;
+    padding: 0.14rem 0.6rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    color: var(--color-text-chrome);
+}
+
+/* 卡片网格 */
+.prose-shiro .friend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.85rem;
+}
+
+/* 卡片 */
+.prose-shiro .friend-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 12px;
+    background-color: var(--color-paper);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.prose-shiro .friend-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at 50% 0%, color-mix(in srgb, var(--color-seal) 10%, transparent), transparent 72%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.prose-shiro .friend-card:hover,
+.prose-shiro .friend-card:focus-visible {
+    border-color: var(--color-seal);
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+.prose-shiro .friend-card:hover::after {
+    opacity: 1;
+}
+
+.prose-shiro .friend-card:focus-visible {
+    outline: 2px solid var(--color-seal);
+    outline-offset: 3px;
+}
+
+/* 头像 + 名字/域名 */
+.prose-shiro .friend-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.prose-shiro .friend-avatar-wrap {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 2px solid var(--color-border-strong);
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--color-bg-inset);
+    transition: border-color 0.3s ease;
+}
+
+.prose-shiro .friend-card:hover .friend-avatar-wrap {
+    border-color: var(--color-seal);
+}
+
+.prose-shiro .friend-avatar-fallback {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text-chrome);
+    user-select: none;
+}
+
+.prose-shiro .friend-avatar {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    object-fit: cover;
+    background: transparent;
+    box-shadow: none;
+}
+
+.prose-shiro .friend-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    min-width: 0;
+}
+
+.prose-shiro .friend-name {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text-heading);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prose-shiro .friend-host {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.3;
+    color: var(--color-text-chrome);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prose-shiro .friend-desc {
+    position: relative;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--color-text-body);
+}
+
+.prose-shiro .friend-tag {
+    position: relative;
+    align-self: flex-start;
+    display: inline-flex;
+    padding: 0.06rem 0.5rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    line-height: 1.5;
+    color: var(--color-text-chrome);
+}
+
+/* 「申请友链」锚点 */
+.prose-shiro #addlink {
+    scroll-margin-top: 5rem;
+}
+
+@media (max-width: 640px) {
+    .prose-shiro .friend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prose-shiro .friend-group-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+/* ==========================================================
+ * 上吊猫猫回顶按钮（替换主题自带 back-to-top）
+ * 参考：cnblogs 悬挂的喵（页面滚动到一定距离后从顶部垂下）
+ * ========================================================== */
+
+.cat-to-top {
+    position: fixed;
+    top: -900px;
+    right: clamp(8px, calc((100vw - 56rem) / 2 - 70px), 80px);
+    z-index: 40;
+    width: 70px;
+    height: 900px;
+    background: url('/images/scroll-cat.png') center / contain no-repeat;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: top 0.5s ease-in-out, opacity 0.3s ease;
+}
+
+.cat-to-top.is-visible {
+    top: -200px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 1100px) {
+    .cat-to-top {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-to-top {
+        transition: none;
+    }
+}
+
+/* ==========================================================
+ * 雪花特效画布（仅在 12 月 ~ 2 月显示，由 snow.js 控制）
+ * ========================================================== */
+
+#Snow.snow-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#Snow.snow-canvas.snow-off {
+    display: none;
+}
+
+/* ==========================================================
+ * 日间模式页面背景（200×200 的纸质感纹理，平铺）
+ * 暗色模式不变（仍使用主题原本的深色背景）
+ * ========================================================== */
+
+html:not([data-theme="dark"]) body.fog-bg {
+    background-color: #f1f1f0;
+    background-image: url('/images/body-bg.jpg');
+    background-repeat: repeat;
+    background-position: 0 0;
+    background-size: auto;
+}
+
+/* ==========================================================
+ * 文章段落首行缩进两格
+ * ========================================================== */
+
+.prose-shiro p {
+    text-indent: 2em;
+}
+
+/* 引用、列表项内的段落不缩进 */
+.prose-shiro blockquote p,
+.prose-shiro li p {
+    text-indent: 0;
+}
+
+/* ==========================================================
+ * 印章文字：毛笔书法体（Ma Shan Zheng，本地自托管）
+ * ========================================================== */
+
+@font-face {
+    font-family: 'ZGLongGuYin';
+    src: url('/fonts/longgu-yin/ZGLongGuYin-subset.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* 印章文字：小篆（LXGW Seal，本地自托管，来源 github.com/lxgw/LxgwSeal） */
+@font-face {
+    font-family: 'LXGW Seal';
+    src: url('/fonts/lxgw-seal/LXGWSeal-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+.seal-text {
+    font-family: 'ZGLongGuYin', 'LXGW Seal', 'Ma Shan Zheng', 'STXingkai', '华文行楷', 'KaiTi', '楷体', cursive;
+}
+
+/* ==========================================================
+ * 文章底部版权声明
+ * ========================================================== */
+
+.prose-shiro .post-copyright {
+    margin: 2rem 0 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px dashed var(--color-border-strong);
+    border-radius: 8px;
+    background-color: var(--color-bg-inset);
+    color: var(--color-text-chrome);
+    font-size: 0.8rem;
+    line-height: 1.75;
+}
+
+.prose-shiro .post-copyright p {
+    margin: 0.12rem 0;
+    text-indent: 0;
+}
+
+.prose-shiro .post-copyright strong {
+    color: var(--color-text-body);
+}
+
+.prose-shiro .post-copyright a {
+    color: var(--color-seal);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.prose-shiro .post-copyright a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================
+ * 正文与代码块同宽：把正文列放宽到原来代码框的宽度
+ * 原代码框 = 65ch + 左右各 3.5rem 出血 = 65ch + 7rem
+ * ========================================================== */
+
+.prose-shiro {
+    --shiro-code-bleed: 0rem;
+    max-width: calc(65ch + 7rem);
+}
+
+/* ==========================================================
+ * 关于页：home-info（旧博客首页介绍区）+ first-entry（最新文章卡片）
+ * ========================================================== */
+
+.prose-shiro .home-info {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 12px;
+    background-color: var(--color-bg-inset);
+}
+
+.prose-shiro .home-info-avatar {
+    width: 112px;
+    height: 112px;
+    flex: none;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-paper);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.12);
+    transition: transform 0.6s ease-in-out;
+}
+
+/* 悬停转一圈，移开再转回来 */
+.prose-shiro .home-info-avatar:hover {
+    transform: rotate(360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .prose-shiro .home-info-avatar {
+        transition: none;
+    }
+
+    .prose-shiro .home-info-avatar:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================================
+ * Twikoo 评论区（仅文章页，由 /js/twikoo-loader.js 插入）
+ * ========================================================== */
+
+.twikoo-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border-decorative);
+}
+
+.twikoo-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+    color: var(--color-text-heading);
+}
+
+.twikoo-heading::before {
+    content: "";
+    width: 3px;
+    height: 1em;
+    border-radius: 2px;
+    background-color: var(--color-seal);
+}
+
+.twikoo-error {
+    color: var(--color-text-chrome);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================
+ * 技能树（滚动技能标签，参考 blog.zhheo.com/about 的技能卡片）
+ * ========================================================== */
+
+.skills-marquee {
+    position: relative;
+    margin: 1rem 0 2rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.skills-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: skills-scroll 38s linear infinite;
+}
+
+.skills-track-reverse {
+    margin-top: 0.55rem;
+    animation-direction: reverse;
+    animation-duration: 46s;
+}
+
+.skills-marquee:hover .skills-track {
+    animation-play-state: paused;
+}
+
+@keyframes skills-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.skill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: none;
+    margin-right: 0.55rem;
+    padding: 0.32rem 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background-color: var(--color-bg-inset);
+    color: var(--color-text-body);
+    font-size: 0.78rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.skill-chip i {
+    font-size: 0.95rem;
+    color: var(--skill-color, var(--color-seal));
+}
+
+/* 技能图标品牌色 */
+.skill-ico-git {
+    --skill-color: #f05032;
+}
+
+.skill-ico-github {
+    --skill-color: #181717;
+}
+
+.skill-ico-python {
+    --skill-color: #3776ab;
+}
+
+.skill-ico-cpp {
+    --skill-color: #00599c;
+}
+
+.skill-ico-html {
+    --skill-color: #e34f26;
+}
+
+.skill-ico-css {
+    --skill-color: #1572b6;
+}
+
+.skill-ico-js {
+    --skill-color: #f7df1e;
+}
+
+.skill-ico-vue {
+    --skill-color: #41b883;
+}
+
+.skill-ico-linux {
+    --skill-color: #fcc624;
+}
+
+.skill-ico-docker {
+    --skill-color: #2496ed;
+}
+
+.skill-ico-markdown {
+    --skill-color: #333333;
+}
+
+/* 暗色模式下较暗的品牌色提亮 */
+html[data-theme="dark"] .skill-ico-github {
+    --skill-color: #e6edf3;
+}
+
+html[data-theme="dark"] .skill-ico-markdown {
+    --skill-color: #e6edf3;
+}
+
+html[data-theme="dark"] .skill-ico-cpp {
+    --skill-color: #5b9bd5;
+}
+
+html[data-theme="dark"] .skill-ico-python {
+    --skill-color: #4b8bbe;
+}
+
+html[data-theme="dark"] .skill-ico-css {
+    --skill-color: #33a9dc;
+}
+
+.skill-chip .skill-img {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+    margin: 0;
+    border: 0;
+    border-radius: 3px;
+    object-fit: contain;
+    background: transparent;
+    box-shadow: none;
+}
+
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding: 0 0.18rem;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.skill-badge-ps {
+    background-color: #001e36;
+    color: #31a8ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-track {
+        animation: none;
+    }
+}
+
+/* ==========================================================
+ * MBTI 卡片
+ * ========================================================== */
+
+.mbti-card {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin: 1rem 0 2rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 12px;
+    background-color: var(--color-bg-inset);
+}
+
+.mbti-img {
+    width: 132px;
+    height: 132px;
+    flex: none;
+    margin: 0;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid var(--color-border-strong);
+}
+
+.mbti-info {
+    min-width: 0;
+}
+
+.mbti-title {
+    margin: 0 0 0.35rem;
+    padding: 0;
+    font-size: 1.1rem;
+    color: var(--color-text-heading);
+}
+
+.mbti-info p {
+    margin: 0.2rem 0;
+    text-indent: 0;
+    font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+    .mbti-card {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ==========================================================
+ * 关于页：不显示目录（TOC）
+ * ========================================================== */
+
+body:has(.home-info) #tocInline,
+body:has(.home-info) #tocSidebar {
+    display: none;
+}
+
+/* ==========================================================
+ * 云音乐歌单卡片
+ * ========================================================== */
+
+.music-playlist {
+    margin: 1rem 0 2rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 12px;
+    background-color: var(--color-bg-inset);
+    overflow: hidden;
+}
+
+.music-playlist .music-iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+}
+
+.prose-shiro .music-playlist .music-playlist-link {
+    margin: 0.55rem 0 0;
+    text-indent: 0;
+    text-align: right;
+    font-size: 0.75rem;
+}
+
+.prose-shiro .music-playlist .music-playlist-link a {
+    color: var(--color-text-chrome);
+    text-decoration: none;
+}
+
+.prose-shiro .music-playlist .music-playlist-link a:hover {
+    color: var(--color-seal);
+    text-decoration: underline;
+}
+
+.prose-shiro .home-info-content {
+    min-width: 0;
+}
+
+.prose-shiro .home-info-title {
+    margin: 0 0 0.4rem;
+    padding: 0;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--color-text-heading);
+}
+
+.prose-shiro .home-info p {
+    margin: 0.2rem 0;
+    text-indent: 0;
+}
+
+.prose-shiro .home-info blockquote {
+    margin: 0.5rem 0;
+    padding: 0.1rem 0 0.1rem 0.75rem;
+    font-style: normal;
+    font-weight: normal;
+}
+
+.prose-shiro .home-info-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+}
+
+.prose-shiro .home-info-social a {
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    text-decoration: none;
+    color: var(--color-text-chrome);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.prose-shiro .home-info-social a:hover {
+    color: var(--color-seal);
+    border-color: var(--color-seal);
+}
+
+.prose-shiro .home-info-social a i {
+    margin-right: 0.35em;
+    font-size: 0.85em;
+}
+
+.prose-shiro .first-entry {
+    padding: 1rem 1.15rem;
+    margin: 0.9rem 0;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 12px;
+    background-color: var(--color-paper);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prose-shiro .first-entry:hover {
+    border-color: var(--color-seal);
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+}
+
+.prose-shiro .first-entry-title {
+    margin: 0 0 0.35rem;
+    padding: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.prose-shiro .first-entry-title a {
+    color: var(--color-text-heading);
+    text-decoration: none;
+}
+
+.prose-shiro .first-entry-title a:hover {
+    color: var(--color-seal);
+}
+
+.prose-shiro .first-entry-desc {
+    margin: 0.2rem 0 0.5rem;
+    text-indent: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-chrome);
+}
+
+.prose-shiro .first-entry-meta {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 0.72rem;
+    color: var(--color-text-chrome);
+}
+
+@media (max-width: 640px) {
+    .prose-shiro .home-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .prose-shiro .home-info-social {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================
+ * 文章内流程图（纵向节点，用于实验/教程类文章）
+ * ========================================================== */
+
+.prose-shiro .flow-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 1.25rem 0 1.75rem;
+}
+
+.prose-shiro .flow-node {
+    max-width: 100%;
+    padding: 0.42rem 0.85rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    background-color: var(--color-bg-inset);
+    color: var(--color-text-body);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.prose-shiro .flow-arrow {
+    color: var(--color-seal);
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+/* ==========================================================
+ * 站点标题：隶书
+ * ========================================================== */
+
+.site-title {
+    font-family: 'ZGLongGuYin', '隶书', LiSu, 'STLiti', '华文隶书', 'KaiTi', '楷体', cursive;
+    letter-spacing: 0.06em;
+    font-weight: 400;
+}
+
+.site-title a {
+    font-family: inherit;
+}
+
+
+
+/* ==========================================================
+ * 点缀色：把页面中原本的朱红点缀（链接悬停 / 激活 / 焦点环 / 引用边线等）
+ * 换成色卡中的清新绿；印章（拓印）继续用 --color-seal-fill 的朱红，保持原味
+ *   白昼 #008E6B（Spring Fields）  ·  黑夜 #81C570
+ * ========================================================== */
+
+:root {
+    --color-seal: #008E6B;
+    --color-focus-ring: #008E6B;
+}
+
+html[data-theme="dark"] {
+    --color-seal: #81C570;
+    --color-focus-ring: #81C570;
+}
+
+/* 按钮悬停填充原本取印章填充色（朱红），这里改用点缀绿 */
+.btn-ink:hover {
+    border-color: var(--color-seal);
+    background-color: var(--color-seal);
+    color: var(--color-on-seal);
+}

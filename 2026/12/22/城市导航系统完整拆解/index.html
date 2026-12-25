@@ -1,0 +1,883 @@
+<!doctype html>
+
+
+
+<html lang="zh-CN" class="h-full scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Hexo " />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    
+
+
+
+    
+    
+<script data-cfasync="false">
+;(() => {
+    // Progressive enhancement marker (mobile nav CSS uses html.js before paint).
+    document.documentElement.classList.add('js');
+    const shiro = (window.__shiro = window.__shiro || {});
+    const defaultTheme = "light";
+    shiro.themeDefault = defaultTheme;
+    
+    const states = defaultTheme === 'system' ? ['system', 'light', 'dark'] : ['light', 'dark'];
+    let saved;
+    try { saved = localStorage.getItem('theme'); } catch (_) {}
+    const state = saved && states.includes(saved) ? saved : defaultTheme;
+    const html = document.documentElement;
+    html.setAttribute('data-theme-state', state);
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    // Pagefind dark contract only when search is enabled.
+    const syncPagefindTheme = false;
+    shiro.searchEnabled = syncPagefindTheme;
+    // Single source for theme-toggle.js and system-follow listener.
+    const applyResolvedTheme = (dark) => {
+        html.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (syncPagefindTheme) {
+            if (dark) html.setAttribute('data-pf-theme', 'dark');
+            else html.removeAttribute('data-pf-theme');
+        }
+        html.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    shiro.applyResolvedTheme = applyResolvedTheme;
+    applyResolvedTheme(state === 'dark' || (state !== 'light' && darkQuery.matches));
+    if (defaultTheme === 'system') {
+        // Follow OS theme while in system mode even if the toggle script is absent.
+        const followSystem = () => {
+            if (html.getAttribute('data-theme-state') !== 'system') return;
+            applyResolvedTheme(darkQuery.matches);
+        };
+        if (darkQuery.addEventListener) darkQuery.addEventListener('change', followSystem);
+        else if (darkQuery.addListener) darkQuery.addListener(followSystem);
+    }
+    // Preloader skip: the session collection must contain this page's font-bundle URL.
+    const fontsReadyToken = "https://fonts.googleapis.com/css2?family=Cardo:wght@400;700\u0026family=Yuji+Syuku\u0026family=Zen+Old+Mincho:wght@400;600\u0026family=Cormorant+Garamond:wght@400;600\u0026family=Noto+Serif+SC:wght@400;600\u0026family=Fira+Code:wght@400;500\u0026display=swap";
+    shiro.fontsReadyToken = fontsReadyToken;
+    try {
+        const storedFontsReady = sessionStorage.getItem('shiro:fonts-ready');
+        const readyFontTokens = storedFontsReady === fontsReadyToken
+            ? [storedFontsReady]
+            : JSON.parse(storedFontsReady || '[]');
+        if (
+            fontsReadyToken
+            && Array.isArray(readyFontTokens)
+            && readyFontTokens.indexOf(fontsReadyToken) !== -1
+        ) {
+            html.classList.add('shiro-preloader-done');
+        }
+    } catch (_) {}
+})();
+</script>
+
+    
+
+    
+
+
+
+
+
+
+
+    
+
+
+<title>C++ 城市导航系统 | 秋橙暮靄</title>
+
+
+<meta name="description" content="需求边界、图建模、算法选型、无穷大与浮点——城市导航系统真正会翻车的地方几乎都在这几处。一文提炼精华。" />
+
+
+<meta name="author" content="周传炽" />
+
+
+<meta name="keywords" content="C++, 算法, 图论, Dijkstra" />
+
+
+<meta property="og:title" content="C++ 城市导航系统 | 秋橙暮靄" />
+
+<meta property="og:description" content="需求边界、图建模、算法选型、无穷大与浮点——城市导航系统真正会翻车的地方几乎都在这几处。一文提炼精华。" />
+
+<meta property="og:url" content="https://xixi-cmd.github.io/2026/12/22/%E5%9F%8E%E5%B8%82%E5%AF%BC%E8%88%AA%E7%B3%BB%E7%BB%9F%E5%AE%8C%E6%95%B4%E6%8B%86%E8%A7%A3/index.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="秋橙暮靄" />
+
+
+<meta property="og:locale" content="zh_CN" />
+
+
+
+
+<meta property="article:published_time" content="2026-12-21T16:00:00.000Z" />
+
+
+<meta property="article:modified_time" content="2026-12-23T16:12:25.580Z" />
+
+
+
+<meta property="article:tag" content="C++" />
+
+<meta property="article:tag" content="算法" />
+
+<meta property="article:tag" content="图论" />
+
+<meta property="article:tag" content="Dijkstra" />
+
+
+
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="C++ 城市导航系统 | 秋橙暮靄" />
+
+<meta name="twitter:description" content="需求边界、图建模、算法选型、无穷大与浮点——城市导航系统真正会翻车的地方几乎都在这几处。一文提炼精华。" />
+
+
+
+<link rel="canonical" href="https://xixi-cmd.github.io/2026/12/22/%E5%9F%8E%E5%B8%82%E5%AF%BC%E8%88%AA%E7%B3%BB%E7%BB%9F%E5%AE%8C%E6%95%B4%E6%8B%86%E8%A7%A3/index.html" />
+
+
+
+
+
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"C++ 城市导航系统","mainEntityOfPage":{"@type":"WebPage","@id":"https://xixi-cmd.github.io/2026/12/22/%E5%9F%8E%E5%B8%82%E5%AF%BC%E8%88%AA%E7%B3%BB%E7%BB%9F%E5%AE%8C%E6%95%B4%E6%8B%86%E8%A7%A3/"},"description":"需求边界、图建模、算法选型、无穷大与浮点——城市导航系统真正会翻车的地方几乎都在这几处。一文提炼精华。","datePublished":"2026-12-21T16:00:00.000Z","dateModified":"2026-12-23T16:12:25.580Z","author":{"@type":"Person","name":"周传炽"},"publisher":{"@type":"Organization","name":"秋橙暮靄","logo":{"@type":"ImageObject","url":"https://xixi-cmd.github.io/favicon.svg","width":112,"height":112}},"keywords":"C++, 算法, 图论, Dijkstra"}]</script>
+
+
+
+<link rel="icon" href="/favicon.svg" />
+
+
+
+
+    
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;600&family=Cormorant+Garamond:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Fira+Code:wght@400;500&display=swap" />
+
+<link rel="stylesheet" href="/css/style.min.css?v=70e89472">
+
+<link rel="stylesheet" href="/css/code.min.css?v=cb0da316">
+
+
+<link rel="stylesheet" href="/css/toc.min.css?v=d9987942">
+
+<script defer data-cfasync="false" src="/js/preloader.min.js?v=a3906902"></script>
+
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/style.css" /><!-- hexo injector head_end end --><link rel="alternate" href="/atom.xml" title="秋橙暮靄" type="application/atom+xml">
+  <link rel="stylesheet" href="/relaxation/music/css/blog-integration.css?v=1.0.7" data-hexo-mineradio-integration>
+</head>
+
+
+<body class="h-full fog-bg text-text-body">
+    <!-- Preloader: font CSS load + fonts.ready, or preloader.min.js deadline. -->
+    <div id="shiroPreloader" class="shiro-preloader" aria-hidden="true">
+        <div class="shiro-preloader-ripple" aria-hidden="true">
+            <span class="shiro-preloader-ring"></span>
+            <span class="shiro-preloader-ring"></span>
+        </div>
+    </div>
+    <a href="#main-content" class="shiro-skip-link">跳到正文</a>
+    
+    
+<svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+        <filter id="seal-roughness" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+        </filter>
+        <filter id="text-erosion">
+            <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="1" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" />
+        </filter>
+    </defs>
+</svg>
+
+    
+
+    
+    <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+    
+    
+
+    <div class="min-h-full px-4 pt-14 pb-6 md:pb-5">
+
+        <!-- Paper Card -->
+        <div
+            class="paper mx-auto w-full max-w-4xl rounded-xl px-5 sm:px-8 md:px-12 lg:px-14 pt-10 pb-6 md:pt-12 md:pb-8">
+
+            
+
+
+<header data-pagefind-ignore>
+
+    <div class="flex items-start justify-center">
+        <div class="text-center">
+            <div class="relative inline-block">
+                
+                <p class="site-title">
+                    <a href="/">秋橙暮靄</a>
+                </p>
+                
+                <!-- Seal: Mathematically Centered -->
+                
+                <div
+                    class="absolute left-full top-1/2 -translate-y-1/2 ml-1 sm:ml-4 origin-left scale-75 sm:scale-110">
+                    
+<svg width="52" height="52" viewBox="0 0 100 100" aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg">
+    <path d="M15,12 Q50,5 85,12 Q95,50 88,88 Q50,95 12,88 Q5,50 15,12 Z"
+        fill="var(--color-seal-fill)" filter="url(#seal-roughness)" opacity="0.92" />
+    <text x="50" y="50" text-anchor="middle" dominant-baseline="central"
+        font-size="42" fill="var(--color-on-seal)" filter="url(#text-erosion)"
+        class="seal-text select-none">禪</text>
+</svg>
+
+                </div>
+                
+            </div>
+            
+            
+            
+            <div class="mt-3 sm:mt-4 flex items-center justify-center gap-2">
+                
+                
+                
+                <button id="themeToggle" type="button" class="focus-elegant header-pill-btn" aria-label="浅色" data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" disabled>
+                    
+<svg data-icon="system" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="1.5"/>
+    <path d="M8 21h8M12 17v4" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+
+                    
+<svg data-icon="light" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" stroke-width="1.5"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+
+                    
+<svg data-icon="dark" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+                </button>
+                
+                
+            </div>
+            
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+
+<nav class="mt-8 md:mt-10" aria-label="菜单" data-pagefind-ignore>
+    <!-- Mobile Toggle -->
+    <div class="flex items-center justify-center md:hidden">
+        
+        <button id="menuBtn" type="button"
+            class="focus-elegant inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-paper/95 px-4 py-2 text-sm text-text-body shadow-xs"
+            aria-expanded="false" aria-controls="mobileMenu" disabled>
+            <span class="text-base leading-none tracking-widest">菜单</span>
+            
+<svg class="size-4 text-text-chrome transition-transform duration-200" id="menuChevron"
+    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd"
+        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08z"
+        clip-rule="evenodd" />
+</svg>
+
+        </button>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:block">
+        <ul class="nav-desktop flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base text-text-body px-4">
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/">首页</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/archives">归档</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/categories">分类</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/tags">标签</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/links">友情链接</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/about">关于</a>
+</li>
+            
+            
+        </ul>
+    </div>
+
+    <!-- Mobile Menu Panel: open without JS; html.js collapses before paint until toggled. -->
+    <div id="mobileMenu" class="menu-panel md:hidden mt-4" data-open="false">
+        <ul
+            class="mx-auto max-w-sm max-h-menu overflow-y-auto rounded-2xl border border-border-strong bg-paper/95 shadow-xs">
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/">首页</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/archives">归档</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/categories">分类</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/tags">标签</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/links">友情链接</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/about">关于</a>
+</li>
+            
+            
+        </ul>
+    </div>
+    
+    <script data-cfasync="false">
+    if (document.documentElement.classList.contains('js')) {
+        var menuPanel = document.getElementById('mobileMenu');
+        if (menuPanel) menuPanel.inert = true;
+    }
+    </script>
+</nav>
+
+
+
+            <!-- Main Content -->
+            <main id="main-content" class="section-divider" tabindex="-1">
+                
+
+
+
+
+
+
+
+
+<article class="py-2">
+    <header class="text-center mb-8">
+        
+        <h1 class="page-title mb-4" data-pagefind-body data-pagefind-meta="title">
+            C++ 城市导航系统
+        </h1>
+        
+        
+
+
+
+
+
+
+
+
+<div class="mb-4 flex flex-wrap items-center justify-center gap-y-1 text-text-chrome gap-x-4 text-sm">
+    <div class="flex items-center gap-1.5">
+        
+<svg class="size-4 text-text-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+
+        <a href="/archives/2026/" class="oldstyle-nums link-chrome"><time datetime="2026-12-22">2026/12/22</time></a>
+    </div>
+    
+        <span class="select-none text-text-faint" aria-hidden="true">•</span>
+        <div class="flex items-center gap-1.5">
+            
+<svg class="size-4 text-text-subtle shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+</svg>
+
+            
+                
+                
+                <span class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5" role="list">
+                    
+                    <span class="inline-flex items-center gap-1.5" role="listitem">
+                        
+                        
+                        <a class="link-chrome" href="/categories/%E6%8A%80%E6%9C%AF/" title="技术">技术</a>
+                        
+                        
+                    </span>
+                    
+                </span>
+            
+        </div>
+    
+    
+</div>
+
+        
+    </header>
+
+    
+    
+<!-- Inline TOC (viewports below the `toc` breakpoint, where the fixed sidebar cannot fit beside the paper card).
+     html.js collapses the body before paint; toggle is disabled until toc.js binds. No-JS keeps body open. -->
+<nav id="tocInline" class="toc-inline toc:hidden mb-8" aria-label="目录" data-pagefind-ignore>
+    <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="tocInlineBody" disabled>
+        <span class="toc-toggle-title">目录</span>
+        
+<svg class="toc-chevron size-4 text-text-chrome transition-transform duration-200"
+    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd"
+        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08z"
+        clip-rule="evenodd" />
+</svg>
+
+    </button>
+    <div class="toc-body" id="tocInlineBody" data-open="false"><ul class="toc-list"><li class="toc-item" data-level="0"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%80%BB%E7%BB%93" data-target="一句话总结">一句话总结</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#1-%E9%9C%80%E6%B1%82%E8%BE%B9%E7%95%8C%E5%85%88%E9%92%89%E6%AD%BB" data-target="1-需求边界先钉死">1. 需求边界先钉死</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#1-1-%E4%B8%89%E4%B8%AA%E5%AE%B9%E6%98%93%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E9%9C%80%E6%B1%82" data-target="1-1-三个容易被低估的需求">1.1 三个容易被低估的需求</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#1-2-%E6%8A%8A%E3%80%8C%E5%AF%BC%E8%88%AA%E3%80%8D%E7%BF%BB%E8%AF%91%E6%88%90%E5%9B%BE%E8%AE%BA" data-target="1-2-把「导航」翻译成图论">1.2 把「导航」翻译成图论</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#2-%E8%B7%AF%E7%BD%91%E5%9C%A8%E5%86%85%E5%AD%98%E9%87%8C%E7%9A%84%E5%BD%A2%E7%8A%B6" data-target="2-路网在内存里的形状">2. 路网在内存里的形状</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#2-1-%E9%82%BB%E6%8E%A5%E8%A1%A8%E8%BF%9C%E8%83%9C%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5" data-target="2-1-邻接表远胜邻接矩阵">2.1 邻接表远胜邻接矩阵</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#2-2-%E8%BE%B9%E5%AF%B9%E8%B1%A1%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%9D%83%E9%87%8D%E6%92%91%E4%B8%8D%E8%B5%B7%E7%9C%9F%E5%AE%9E%E9%9C%80%E6%B1%82" data-target="2-2-边对象：一个权重撑不起真实需求">2.2 边对象：一个权重撑不起真实需求</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#2-3-%E5%8D%95%E5%90%91%E8%B7%AF%E3%80%81%E7%A6%81%E5%B7%A6%E3%80%81%E6%8E%89%E5%A4%B4" data-target="2-3-单向路、禁左、掉头">2.3 单向路、禁左、掉头</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#3-%E7%AE%97%E6%B3%95%E9%80%89%E5%9E%8B%E4%B8%8D%E7%9C%8B%E5%90%8D%E5%AD%97%EF%BC%8C%E7%9C%8B%E4%BD%A0%E8%A6%81%E5%9B%9E%E7%AD%94%E5%93%AA%E4%B8%AA%E9%97%AE%E9%A2%98" data-target="3-算法选型不看名字，看你要回答哪个问题">3. 算法选型不看名字，看你要回答哪个问题</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#3-1-%E4%B8%89%E7%A7%8D%E6%9F%A5%E8%AF%A2%E5%BD%A2%E6%80%81" data-target="3-1-三种查询形态">3.1 三种查询形态</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#3-2-%E5%A0%86%E4%BC%98%E5%8C%96-Dijkstra-%E7%9A%84%E5%9B%9B%E4%B8%AA%E7%BB%86%E8%8A%82" data-target="3-2-堆优化-Dijkstra-的四个细节">3.2 堆优化 Dijkstra 的四个细节</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#3-3-Floyd%EF%BC%9A%E4%B8%89%E8%A1%8C%E5%BE%AA%E7%8E%AF%E5%BE%88%E6%BC%82%E4%BA%AE%EF%BC%8C%E4%BD%86%E8%A6%81%E7%9C%8B%E6%88%90%E6%9C%AC" data-target="3-3-Floyd：三行循环很漂亮，但要看成本">3.3 Floyd：三行循环很漂亮，但要看成本</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#3-4-A-%E5%88%B0%E5%BA%95%E5%80%BC%E4%B8%8D%E5%80%BC" data-target="3-4-A-到底值不值">3.4 A* 到底值不值</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#4-%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%AF%94%E6%80%A7%E8%83%BD%E5%85%88%E5%B4%A9" data-target="4-正确性比性能先崩">4. 正确性比性能先崩</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#4-1-%E6%97%A0%E7%A9%B7%E5%A4%A7%EF%BC%9ALLONG-MAX-%E4%BC%9A%E6%BA%A2%E5%87%BA" data-target="4-1-无穷大：LLONG-MAX-会溢出">4.1 无穷大：LLONG_MAX 会溢出</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#4-2-%E9%87%8D%E8%BE%B9%E3%80%81%E8%87%AA%E7%8E%AF%E3%80%81%E7%BC%96%E5%8F%B7" data-target="4-2-重边、自环、编号">4.2 重边、自环、编号</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#4-3-prev-%E6%95%B0%E7%BB%84%EF%BC%9A%E5%BF%85%E9%A1%BB%E4%B8%8E-dist-%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0" data-target="4-3-prev-数组：必须与-dist-同步更新">4.3 prev 数组：必须与 dist 同步更新</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#4-4-%E6%B5%AE%E7%82%B9%E6%8A%96%E5%8A%A8" data-target="4-4-浮点抖动">4.4 浮点抖动</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#5-%E6%80%A7%E8%83%BD%E5%8F%96%E8%88%8D%EF%BC%88C-%E5%B1%82%E9%9D%A2%EF%BC%89" data-target="5-性能取舍（C-层面）">5. 性能取舍（C++ 层面）</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#5-1-%E6%87%92%E5%88%A0%E9%99%A4%E7%9A%84%E4%BB%A3%E4%BB%B7%E4%B8%8D%E5%A4%A7%EF%BC%8C%E5%88%AB%E4%B8%BA%E5%AE%83%E8%BF%87%E5%BA%A6%E8%AE%BE%E8%AE%A1" data-target="5-1-懒删除的代价不大，别为它过度设计">5.1 懒删除的代价不大，别为它过度设计</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#5-2-CSR%EF%BC%9A%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%8F%98%E6%97%B6%E5%80%BC%E5%BE%97%E4%B8%8A" data-target="5-2-CSR：数据不变时值得上">5.2 CSR：数据不变时值得上</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#5-3-%E4%B8%80%E7%BB%84%E5%AE%9E%E6%B5%8B%E6%95%B0%E6%8D%AE" data-target="5-3-一组实测数据">5.3 一组实测数据</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#6-%E6%8E%A7%E5%88%B6%E5%8F%B0%E7%A8%8B%E5%BA%8F%E4%B9%9F%E8%A6%81%E5%A5%BD%E7%94%A8" data-target="6-控制台程序也要好用">6. 控制台程序也要好用</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#6-1-%E8%8F%9C%E5%8D%95%E5%88%AB%E5%86%99%E6%88%90%E4%B8%80%E5%9D%A8%E5%B5%8C%E5%A5%97-switch" data-target="6-1-菜单别写成一坨嵌套-switch">6.1 菜单别写成一坨嵌套 switch</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#6-2-%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F%E8%A6%81%E5%86%99%E6%AD%BB%EF%BC%8C%E8%AF%BB%E5%85%A5%E8%A6%81%E5%AE%B9%E9%94%99" data-target="6-2-文件格式要写死，读入要容错">6.2 文件格式要写死，读入要容错</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#6-3-%E5%9D%90%E6%A0%87%E4%B8%8E%E3%80%8C%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%90%88%E7%90%86%E3%80%8D%E7%9A%84%E6%9D%83%E9%87%8D" data-target="6-3-坐标与「看起来合理」的权重">6.3 坐标与「看起来合理」的权重</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#7-%E5%90%8E%E7%BB%AD%E8%BF%98%E8%83%BD%E6%80%8E%E4%B9%88%E9%95%BF" data-target="7-后续还能怎么长">7. 后续还能怎么长</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#7-1-%E5%AE%9E%E6%97%B6%E8%B7%AF%E5%86%B5%EF%BC%9A%E7%89%88%E6%9C%AC%E5%8F%B7%E5%A4%B1%E6%95%88%E7%BC%93%E5%AD%98" data-target="7-1-实时路况：版本号失效缓存">7.1 实时路况：版本号失效缓存</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#7-2-%E6%8D%A2%E4%B9%98%E4%B8%8E%E5%A4%9A%E6%A8%A1%E6%80%81%EF%BC%9A%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4%E4%B9%98%E4%B8%80%E4%B8%AA%E7%BB%B4%E5%BA%A6" data-target="7-2-换乘与多模态：状态空间乘一个维度">7.2 换乘与多模态：状态空间乘一个维度</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#7-3-%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91%E4%B8%8E%E5%B8%A6%E7%BA%A6%E6%9D%9F%E6%9C%80%E7%9F%AD%E8%B7%AF" data-target="7-3-最小生成树与带约束最短路">7.3 最小生成树与带约束最短路</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#8-%E6%9C%80%E5%90%8E%E4%B8%80%E6%9D%A1%E4%B9%A0%E6%83%AF" data-target="8-最后一条习惯">8. 最后一条习惯</a></li></ul></div>
+    
+    <script data-cfasync="false">
+    if (document.documentElement.classList.contains('js')) {
+        var tocBody = document.getElementById('tocInlineBody');
+        if (tocBody) tocBody.inert = true;
+    }
+    </script>
+</nav>
+
+<!-- Sidebar TOC (`toc` breakpoint and up; see --breakpoint-toc in source/css/_core/tokens.css) -->
+<nav id="tocSidebar" class="toc-sidebar hidden toc:block" aria-label="目录" data-pagefind-ignore>
+    <div class="toc-sidebar-inner">
+        <p class="toc-sidebar-title">目录</p>
+        <div class="toc-body"><ul class="toc-list"><li class="toc-item" data-level="0"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%80%BB%E7%BB%93" data-target="一句话总结">一句话总结</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#1-%E9%9C%80%E6%B1%82%E8%BE%B9%E7%95%8C%E5%85%88%E9%92%89%E6%AD%BB" data-target="1-需求边界先钉死">1. 需求边界先钉死</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#1-1-%E4%B8%89%E4%B8%AA%E5%AE%B9%E6%98%93%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E9%9C%80%E6%B1%82" data-target="1-1-三个容易被低估的需求">1.1 三个容易被低估的需求</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#1-2-%E6%8A%8A%E3%80%8C%E5%AF%BC%E8%88%AA%E3%80%8D%E7%BF%BB%E8%AF%91%E6%88%90%E5%9B%BE%E8%AE%BA" data-target="1-2-把「导航」翻译成图论">1.2 把「导航」翻译成图论</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#2-%E8%B7%AF%E7%BD%91%E5%9C%A8%E5%86%85%E5%AD%98%E9%87%8C%E7%9A%84%E5%BD%A2%E7%8A%B6" data-target="2-路网在内存里的形状">2. 路网在内存里的形状</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#2-1-%E9%82%BB%E6%8E%A5%E8%A1%A8%E8%BF%9C%E8%83%9C%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5" data-target="2-1-邻接表远胜邻接矩阵">2.1 邻接表远胜邻接矩阵</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#2-2-%E8%BE%B9%E5%AF%B9%E8%B1%A1%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%9D%83%E9%87%8D%E6%92%91%E4%B8%8D%E8%B5%B7%E7%9C%9F%E5%AE%9E%E9%9C%80%E6%B1%82" data-target="2-2-边对象：一个权重撑不起真实需求">2.2 边对象：一个权重撑不起真实需求</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#2-3-%E5%8D%95%E5%90%91%E8%B7%AF%E3%80%81%E7%A6%81%E5%B7%A6%E3%80%81%E6%8E%89%E5%A4%B4" data-target="2-3-单向路、禁左、掉头">2.3 单向路、禁左、掉头</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#3-%E7%AE%97%E6%B3%95%E9%80%89%E5%9E%8B%E4%B8%8D%E7%9C%8B%E5%90%8D%E5%AD%97%EF%BC%8C%E7%9C%8B%E4%BD%A0%E8%A6%81%E5%9B%9E%E7%AD%94%E5%93%AA%E4%B8%AA%E9%97%AE%E9%A2%98" data-target="3-算法选型不看名字，看你要回答哪个问题">3. 算法选型不看名字，看你要回答哪个问题</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#3-1-%E4%B8%89%E7%A7%8D%E6%9F%A5%E8%AF%A2%E5%BD%A2%E6%80%81" data-target="3-1-三种查询形态">3.1 三种查询形态</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#3-2-%E5%A0%86%E4%BC%98%E5%8C%96-Dijkstra-%E7%9A%84%E5%9B%9B%E4%B8%AA%E7%BB%86%E8%8A%82" data-target="3-2-堆优化-Dijkstra-的四个细节">3.2 堆优化 Dijkstra 的四个细节</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#3-3-Floyd%EF%BC%9A%E4%B8%89%E8%A1%8C%E5%BE%AA%E7%8E%AF%E5%BE%88%E6%BC%82%E4%BA%AE%EF%BC%8C%E4%BD%86%E8%A6%81%E7%9C%8B%E6%88%90%E6%9C%AC" data-target="3-3-Floyd：三行循环很漂亮，但要看成本">3.3 Floyd：三行循环很漂亮，但要看成本</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#3-4-A-%E5%88%B0%E5%BA%95%E5%80%BC%E4%B8%8D%E5%80%BC" data-target="3-4-A-到底值不值">3.4 A* 到底值不值</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#4-%E6%AD%A3%E7%A1%AE%E6%80%A7%E6%AF%94%E6%80%A7%E8%83%BD%E5%85%88%E5%B4%A9" data-target="4-正确性比性能先崩">4. 正确性比性能先崩</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#4-1-%E6%97%A0%E7%A9%B7%E5%A4%A7%EF%BC%9ALLONG-MAX-%E4%BC%9A%E6%BA%A2%E5%87%BA" data-target="4-1-无穷大：LLONG-MAX-会溢出">4.1 无穷大：LLONG_MAX 会溢出</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#4-2-%E9%87%8D%E8%BE%B9%E3%80%81%E8%87%AA%E7%8E%AF%E3%80%81%E7%BC%96%E5%8F%B7" data-target="4-2-重边、自环、编号">4.2 重边、自环、编号</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#4-3-prev-%E6%95%B0%E7%BB%84%EF%BC%9A%E5%BF%85%E9%A1%BB%E4%B8%8E-dist-%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0" data-target="4-3-prev-数组：必须与-dist-同步更新">4.3 prev 数组：必须与 dist 同步更新</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#4-4-%E6%B5%AE%E7%82%B9%E6%8A%96%E5%8A%A8" data-target="4-4-浮点抖动">4.4 浮点抖动</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#5-%E6%80%A7%E8%83%BD%E5%8F%96%E8%88%8D%EF%BC%88C-%E5%B1%82%E9%9D%A2%EF%BC%89" data-target="5-性能取舍（C-层面）">5. 性能取舍（C++ 层面）</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#5-1-%E6%87%92%E5%88%A0%E9%99%A4%E7%9A%84%E4%BB%A3%E4%BB%B7%E4%B8%8D%E5%A4%A7%EF%BC%8C%E5%88%AB%E4%B8%BA%E5%AE%83%E8%BF%87%E5%BA%A6%E8%AE%BE%E8%AE%A1" data-target="5-1-懒删除的代价不大，别为它过度设计">5.1 懒删除的代价不大，别为它过度设计</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#5-2-CSR%EF%BC%9A%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%8F%98%E6%97%B6%E5%80%BC%E5%BE%97%E4%B8%8A" data-target="5-2-CSR：数据不变时值得上">5.2 CSR：数据不变时值得上</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#5-3-%E4%B8%80%E7%BB%84%E5%AE%9E%E6%B5%8B%E6%95%B0%E6%8D%AE" data-target="5-3-一组实测数据">5.3 一组实测数据</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#6-%E6%8E%A7%E5%88%B6%E5%8F%B0%E7%A8%8B%E5%BA%8F%E4%B9%9F%E8%A6%81%E5%A5%BD%E7%94%A8" data-target="6-控制台程序也要好用">6. 控制台程序也要好用</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#6-1-%E8%8F%9C%E5%8D%95%E5%88%AB%E5%86%99%E6%88%90%E4%B8%80%E5%9D%A8%E5%B5%8C%E5%A5%97-switch" data-target="6-1-菜单别写成一坨嵌套-switch">6.1 菜单别写成一坨嵌套 switch</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#6-2-%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F%E8%A6%81%E5%86%99%E6%AD%BB%EF%BC%8C%E8%AF%BB%E5%85%A5%E8%A6%81%E5%AE%B9%E9%94%99" data-target="6-2-文件格式要写死，读入要容错">6.2 文件格式要写死，读入要容错</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#6-3-%E5%9D%90%E6%A0%87%E4%B8%8E%E3%80%8C%E7%9C%8B%E8%B5%B7%E6%9D%A5%E5%90%88%E7%90%86%E3%80%8D%E7%9A%84%E6%9D%83%E9%87%8D" data-target="6-3-坐标与「看起来合理」的权重">6.3 坐标与「看起来合理」的权重</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#7-%E5%90%8E%E7%BB%AD%E8%BF%98%E8%83%BD%E6%80%8E%E4%B9%88%E9%95%BF" data-target="7-后续还能怎么长">7. 后续还能怎么长</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#7-1-%E5%AE%9E%E6%97%B6%E8%B7%AF%E5%86%B5%EF%BC%9A%E7%89%88%E6%9C%AC%E5%8F%B7%E5%A4%B1%E6%95%88%E7%BC%93%E5%AD%98" data-target="7-1-实时路况：版本号失效缓存">7.1 实时路况：版本号失效缓存</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#7-2-%E6%8D%A2%E4%B9%98%E4%B8%8E%E5%A4%9A%E6%A8%A1%E6%80%81%EF%BC%9A%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4%E4%B9%98%E4%B8%80%E4%B8%AA%E7%BB%B4%E5%BA%A6" data-target="7-2-换乘与多模态：状态空间乘一个维度">7.2 换乘与多模态：状态空间乘一个维度</a></li><li class="toc-item" data-level="1"><a class="toc-link" href="#7-3-%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91%E4%B8%8E%E5%B8%A6%E7%BA%A6%E6%9D%9F%E6%9C%80%E7%9F%AD%E8%B7%AF" data-target="7-3-最小生成树与带约束最短路">7.3 最小生成树与带约束最短路</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#8-%E6%9C%80%E5%90%8E%E4%B8%80%E6%9D%A1%E4%B9%A0%E6%83%AF" data-target="8-最后一条习惯">8. 最后一条习惯</a></li></ul></div>
+    </div>
+</nav>
+
+    
+
+    <div class="prose-shiro" data-pagefind-body>
+        <h2 id="一句话总结"><a href="#一句话总结" class="headerlink" title="一句话总结"></a>一句话总结</h2><blockquote>
+<p>先把需求边界钉死，再决定图怎么建、用什么算法；正确性（无穷大、重边、prev、浮点）比性能先崩；图只建一次，查询反复用。</p>
+</blockquote>
+<p>很多人写「城市导航系统」：打开编辑器就敲 Dijkstra，半小时跑通样例，然后觉得不过如此。可真拿到几千节点、上万条边的路网，再叠上「多条件最优」「临时封路」「换乘」，代码就开始一处改、处处崩。问题几乎都出在同几处：</p>
+<ul>
+<li>需求边界没钉死</li>
+<li>图建得别扭</li>
+<li>算法选型靠感觉</li>
+<li>无穷大设错</li>
+</ul>
+<p>下面按这四点拆开讲。</p>
+<h2 id="1-需求边界先钉死"><a href="#1-需求边界先钉死" class="headerlink" title="1. 需求边界先钉死"></a>1. 需求边界先钉死</h2><h3 id="1-1-三个容易被低估的需求"><a href="#1-1-三个容易被低估的需求" class="headerlink" title="1.1 三个容易被低估的需求"></a>1.1 三个容易被低估的需求</h3><ul>
+<li><strong>多目标</strong>：用户要的不是「距离最短」，而是「少走高速 &#x2F; 时间最短 &#x2F; 避开施工」这类复合条件。</li>
+<li><strong>动态路况</strong>：边权不是常量，某条路一封或一堵，之前算好的就作废。</li>
+<li><strong>不可达</strong>：两个点没有通路时，输出天文数字还是输出「无法到达」，差别很大。</li>
+</ul>
+<p>一个常见的坑：做「临时封路」时把那条边的权重设成一个很大的数，结果 Dijkstra 返回的路径里赫然包含被封的路——<strong>「绕远路」和「封路」在数值上不可区分</strong>。封路是<em>拓扑约束</em>，不是数值约束：正确做法是把边从邻接表里摘掉，或在松弛时跳过。</p>
+<p>动笔前先列一张表，把需求分成「必须 &#x2F; 以后可能要 &#x2F; 明确不做」：</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>归属</th>
+<th>实现代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两点最短距离与路径</td>
+<td>必须</td>
+<td>低，标准 Dijkstra</td>
+</tr>
+<tr>
+<td>指定点到其余所有点</td>
+<td>必须</td>
+<td>低，同一趟松弛即可</td>
+</tr>
+<tr>
+<td>多条件加权最优</td>
+<td>必须</td>
+<td>中，权重归一化要设计</td>
+</tr>
+<tr>
+<td>临时封路 &#x2F; 拥堵</td>
+<td>以后可能要</td>
+<td>中，影响缓存与数据结构</td>
+</tr>
+<tr>
+<td>换乘 &#x2F; 多模式出行</td>
+<td>明确不做</td>
+<td>高，状态空间要扩维</td>
+</tr>
+<tr>
+<td>图形化地图渲染</td>
+<td>明确不做</td>
+<td>高，与核心逻辑无关</td>
+</tr>
+</tbody></table>
+<h3 id="1-2-把「导航」翻译成图论"><a href="#1-2-把「导航」翻译成图论" class="headerlink" title="1.2 把「导航」翻译成图论"></a>1.2 把「导航」翻译成图论</h3><table>
+<thead>
+<tr>
+<th>现实概念</th>
+<th>图论对应</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路口 &#x2F; 站点</td>
+<td>节点</td>
+<td>同名不同址必须是两个节点</td>
+</tr>
+<tr>
+<td>路段</td>
+<td>有向边</td>
+<td>单行道别建成无向边</td>
+</tr>
+<tr>
+<td>长度 &#x2F; 时间 &#x2F; 收费</td>
+<td>多重边权</td>
+<td>存结构体，不要只存一个综合值</td>
+</tr>
+<tr>
+<td>掉头 &#x2F; 禁左</td>
+<td>状态「节点 + 来向」</td>
+<td>不能简单用边表示</td>
+</tr>
+<tr>
+<td>不可达</td>
+<td>算法返回值</td>
+<td>不要用哨兵数值</td>
+</tr>
+</tbody></table>
+<p>把「路段」当节点、「路口」当边（线图变换）理论等价，但代码复杂度翻倍，调试时看 prev 数组根本对不上现实，纯属自找麻烦。</p>
+<h2 id="2-路网在内存里的形状"><a href="#2-路网在内存里的形状" class="headerlink" title="2. 路网在内存里的形状"></a>2. 路网在内存里的形状</h2><h3 id="2-1-邻接表远胜邻接矩阵"><a href="#2-1-邻接表远胜邻接矩阵" class="headerlink" title="2.1 邻接表远胜邻接矩阵"></a>2.1 邻接表远胜邻接矩阵</h3><p>判断依据只有<strong>稀疏度</strong>。城市路网平均每个路口只连三四条路；一万个节点用邻接矩阵就是 1 亿个 int、四百兆内存。更重要的是<strong>遍历效率</strong>：Dijkstra 松弛时要枚举所有邻居，矩阵每次扫一整行 n 个位置，绝大多数是「没有边」；邻接表只遍历真实存在的边，差距是数量级的。</p>
+<p>邻接矩阵唯一的好处是 O(1) 查边，而导航系统里这类查询很少；真需要，加个哈希表就够了。</p>
+<h3 id="2-2-边对象：一个权重撑不起真实需求"><a href="#2-2-边对象：一个权重撑不起真实需求" class="headerlink" title="2.2 边对象：一个权重撑不起真实需求"></a>2.2 边对象：一个权重撑不起真实需求</h3><figure class="not-prose highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">struct</span> <span class="title class_">Edge</span> &#123;</span><br><span class="line">    <span class="type">int</span> to;          <span class="comment">// 目标节点</span></span><br><span class="line">    <span class="type">int</span> dist;        <span class="comment">// 距离，米</span></span><br><span class="line">    <span class="type">int</span> time;        <span class="comment">// 畅通时通行时间，秒</span></span><br><span class="line">    <span class="type">int</span> toll;        <span class="comment">// 过路费，分</span></span><br><span class="line">    <span class="type">bool</span> oneway;     <span class="comment">// 仅建图阶段校验</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>要点：</p>
+<ul>
+<li>存<strong>原始量</strong>，综合权重在查询时按用户偏好现算——同一份图能服务多种查询模式，不用重复建图。</li>
+<li>全用<strong>整型</strong>：浮点做权重会出现「数学上相等、程序判不等」的情况，同一输入两次运行给出不同路径。距离到米、时间到秒、费用到分足够用。</li>
+<li>多量纲不能直接相加：先把时间、距离除以全图平均值做归一化，再加权。这样拖偏好滑块时，结果变化平滑可预期。</li>
+</ul>
+<h3 id="2-3-单向路、禁左、掉头"><a href="#2-3-单向路、禁左、掉头" class="headerlink" title="2.3 单向路、禁左、掉头"></a>2.3 单向路、禁左、掉头</h3><p>单向路建图时只加一个方向即可。麻烦的是<strong>转向约束</strong>，本质是「到达某节点的方向会影响下一步能走哪里」，而标准图模型的节点是无状态的。两种思路：</p>
+<ul>
+<li><strong>状态扩维</strong>：把节点换成「(节点, 来向边)」。模型干净，标准 Dijkstra 直接跑；代价是状态数变成平均度数的倍数。</li>
+<li><strong>松弛时判断</strong>：枚举邻居时检查禁转规则。不扩图；但 prev 只记录最优前驱，最优路径违规时需要次优解，标准 Dijkstra 的贪心性质失效，得用带状态变体。</li>
+</ul>
+<p>经验：规则少（几十条内）用后者；规则密集（比如全城禁左）就扩维，别硬扛。掉头基本可按禁转规则处理。</p>
+<h2 id="3-算法选型不看名字，看你要回答哪个问题"><a href="#3-算法选型不看名字，看你要回答哪个问题" class="headerlink" title="3. 算法选型不看名字，看你要回答哪个问题"></a>3. 算法选型不看名字，看你要回答哪个问题</h2><h3 id="3-1-三种查询形态"><a href="#3-1-三种查询形态" class="headerlink" title="3.1 三种查询形态"></a>3.1 三种查询形态</h3><ul>
+<li><strong>单源单汇</strong>（A 到 B）：一次 Dijkstra，弹出 B 即可提前结束，实际耗时远低于跑满全图。</li>
+<li><strong>单源全汇</strong>（A 到所有）：Dijkstra 跑满全图，一次拿到全部结果。</li>
+<li><strong>全源全汇</strong>（任意两点）：才需要认真掂量。</li>
+</ul>
+<p>现实导航几乎全是第一种。路网是动态的，预计算全源最短路一改就全废。</p>
+<h3 id="3-2-堆优化-Dijkstra-的四个细节"><a href="#3-2-堆优化-Dijkstra-的四个细节" class="headerlink" title="3.2 堆优化 Dijkstra 的四个细节"></a>3.2 堆优化 Dijkstra 的四个细节</h3><ol>
+<li><strong>优先队列元素</strong>：<code>pair&lt;long long, int&gt;</code> + <code>greater&lt;&gt;</code> 最省事。<strong>距离放 first</strong>，写反了不报错，但结果全错。</li>
+<li><strong>允许重复入堆</strong>：弹出时 <code>if (d != dist[u]) continue;</code> 即可（懒删除）。手写可减小键的堆，代码量翻三倍，稀疏图上收益微乎其微。</li>
+<li><strong>提前终止写对</strong>：只关心距离时，<code>u == target</code> 直接 break，此时 <code>dist[target]</code> 已是最终值；要路径则要保证 prev 已正确。</li>
+<li><strong>别用 memset 初始化距离</strong>：<code>long long</code> 靠字节模式碰巧得到 <code>0x3f3f...</code> 很危险，用 <code>std::fill</code> 或构造时给初值。</li>
+</ol>
+<figure class="not-prose highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">std::vector&lt;<span class="type">long</span> <span class="type">long</span>&gt; <span class="title">dist</span><span class="params">(n, INF)</span></span>;</span><br><span class="line"><span class="function">std::vector&lt;<span class="type">int</span>&gt; <span class="title">prev</span><span class="params">(n, <span class="number">-1</span>)</span></span>;</span><br><span class="line">std::priority_queue&lt;std::pair&lt;<span class="type">long</span> <span class="type">long</span>, <span class="type">int</span>&gt;,</span><br><span class="line">                    std::vector&lt;std::pair&lt;<span class="type">long</span> <span class="type">long</span>, <span class="type">int</span>&gt;&gt;,</span><br><span class="line">                    std::greater&lt;&gt;&gt; pq;</span><br><span class="line">dist[src] = <span class="number">0</span>;</span><br><span class="line">pq.<span class="built_in">push</span>(&#123;<span class="number">0</span>, src&#125;);</span><br><span class="line"><span class="keyword">while</span> (!pq.<span class="built_in">empty</span>()) &#123;</span><br><span class="line">    <span class="keyword">auto</span> [d, u] = pq.<span class="built_in">top</span>(); pq.<span class="built_in">pop</span>();</span><br><span class="line">    <span class="keyword">if</span> (d != dist[u]) <span class="keyword">continue</span>;          <span class="comment">// 懒删除</span></span><br><span class="line">    <span class="keyword">if</span> (u == dst) <span class="keyword">break</span>;                 <span class="comment">// 提前终止</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">const</span> <span class="keyword">auto</span>&amp; e : adj[u]) &#123;</span><br><span class="line">        <span class="type">long</span> <span class="type">long</span> nd = d + e.<span class="built_in">weight</span>();</span><br><span class="line">        <span class="keyword">if</span> (nd &lt; dist[e.to]) &#123;</span><br><span class="line">            dist[e.to] = nd;</span><br><span class="line">            prev[e.to] = u;</span><br><span class="line">            pq.<span class="built_in">push</span>(&#123;nd, e.to&#125;);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-3-Floyd：三行循环很漂亮，但要看成本"><a href="#3-3-Floyd：三行循环很漂亮，但要看成本" class="headerlink" title="3.3 Floyd：三行循环很漂亮，但要看成本"></a>3.3 Floyd：三行循环很漂亮，但要看成本</h3><p>复杂度 O(n³)：n&#x3D;500 是 1.25 亿次，勉强能跑；n&#x3D;2000 是 80 亿次；上万节点直接没戏。更关键的是结果是<strong>静态快照</strong>，路网一改就全废。</p>
+<p>判断：节点少于三百且路网基本不变，可以用 Floyd 换简洁；超过就上 Dijkstra。它的隐藏优势是能一次性得到任意两点间路径，适合「矩阵式」批量查询且能接受离线预计算的场景。</p>
+<h3 id="3-4-A-到底值不值"><a href="#3-4-A-到底值不值" class="headerlink" title="3.4 A* 到底值不值"></a>3.4 A* 到底值不值</h3><p>A* 加了启发式函数 h，效果完全取决于 h 的质量。关键：h 必须<strong>可采纳</strong>（永远不高估真实代价）。路网里常用直线距离除以最大速度，换成时间下界；但多条件加权后权重不再满足三角不等式，h 很容易高估——一旦高估，A* 返回的不是最优解，且错得很隐蔽。</p>
+<p>体会：单条件纯距离 &#x2F; 纯时间，A* 一般能把扩展节点数压到 Dijkstra 的三成左右，值得上；多条件加权、含转弯惩罚等非度量项的场景，用 Dijkstra 更稳。双向搜索、ALT、CH 除非十万级以上且有性能压力，否则投入产出比低。</p>
+<h2 id="4-正确性比性能先崩"><a href="#4-正确性比性能先崩" class="headerlink" title="4. 正确性比性能先崩"></a>4. 正确性比性能先崩</h2><h3 id="4-1-无穷大：LLONG-MAX-会溢出"><a href="#4-1-无穷大：LLONG-MAX-会溢出" class="headerlink" title="4.1 无穷大：LLONG_MAX 会溢出"></a>4.1 无穷大：LLONG_MAX 会溢出</h3><p><code>const long long INF = LLONG_MAX;</code> 后做 <code>d + w</code>：d 若为 INF，加正数溢出成负数，比所有正常距离都小，算法会「找到」极短路径，污染 prev。</p>
+<p>取一个足够大但加法不溢出的值，例如 <code>0x3f3f3f3f3f3f3f3f</code>（约 4.5×10¹⁸，两数相加才溢出）；也可松弛前判断 <code>if (dist[u] == INF) continue;</code>。两个都做，开销可忽略。不要用无符号类型存距离，回绕问题更难发现。</p>
+<h3 id="4-2-重边、自环、编号"><a href="#4-2-重边、自环、编号" class="headerlink" title="4.2 重边、自环、编号"></a>4.2 重边、自环、编号</h3><ul>
+<li><strong>重边</strong>合法（主路 + 辅路），松弛自然只取最小；但邻接矩阵若用「直接覆盖」写入，后写会冲掉更短的边——这是 bug。</li>
+<li><strong>自环</strong>无意义，读入时丢弃；不会死循环，但白算一次。</li>
+<li><strong>编号</strong>（0 起还是 1 起）要统一：读入减一、内部 0-indexed、输出加回来。转换只写在一个函数里，别到处散落 -1&#x2F;+1。</li>
+</ul>
+<h3 id="4-3-prev-数组：必须与-dist-同步更新"><a href="#4-3-prev-数组：必须与-dist-同步更新" class="headerlink" title="4.3 prev 数组：必须与 dist 同步更新"></a>4.3 prev 数组：必须与 dist 同步更新</h3><p><code>prev</code> 只能在 dist 被更新的那一刻同步更新。先算完 dist 再「倒着找」满足 <code>dist[u] + w(u,v) == dist[v]</code> 的 u 作为前驱——有重边时会选错。</p>
+<p>回溯：从目标走到源点（遇 prev 为 -1 即不可达，返回空路径，别访问下标 -1），再翻转。源点 &#x3D;&#x3D; 目标点时应返回只含该点的路径，不是空列表。</p>
+<h3 id="4-4-浮点抖动"><a href="#4-4-浮点抖动" class="headerlink" title="4.4 浮点抖动"></a>4.4 浮点抖动</h3><p>浮点加法不满足结合律，不同松弛顺序会累积微小差异，等长路径两次结果可能不同：不可复现，路径还可能左右横跳。解决办法是全部转整数；需要厘米级就把单位换成厘米，仍是整数。</p>
+<h2 id="5-性能取舍（C-层面）"><a href="#5-性能取舍（C-层面）" class="headerlink" title="5. 性能取舍（C++ 层面）"></a>5. 性能取舍（C++ 层面）</h2><h3 id="5-1-懒删除的代价不大，别为它过度设计"><a href="#5-1-懒删除的代价不大，别为它过度设计" class="headerlink" title="5.1 懒删除的代价不大，别为它过度设计"></a>5.1 懒删除的代价不大，别为它过度设计</h3><p>一万节点、三万条边：入堆约节点数两倍（约 2 万），弹出次数相同，真正有效的约一半；懒删除开销占总耗时约一成，完全可接受。</p>
+<p>真要优化是<strong>减少入堆次数</strong>，而不是砍懒删除。配对堆 &#x2F; 斐波那契堆支持减小键，但手写成本高；四叉堆或换底层容器能带来 20%–30% 提升，视场景。</p>
+<h3 id="5-2-CSR：数据不变时值得上"><a href="#5-2-CSR：数据不变时值得上" class="headerlink" title="5.2 CSR：数据不变时值得上"></a>5.2 CSR：数据不变时值得上</h3><p><code>vector&lt;vector&lt;Edge&gt;&gt;</code> 每个小 vector 独立分配，遍历时缓存命中率低。CSR 把所有边放进连续数组，用 <code>head</code> 记录每个节点的区间，遍历顺序访问，实测快 20%–30%；代价是不能动态增删边，需要重建。</p>
+<figure class="not-prose highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">std::vector&lt;<span class="type">int</span>&gt; head;      <span class="comment">// 长度 n+1，第 i 个节点的边在 [head[i], head[i+1])</span></span><br><span class="line">std::vector&lt;<span class="type">int</span>&gt; to;        <span class="comment">// 长度 m</span></span><br><span class="line">std::vector&lt;<span class="type">long</span> <span class="type">long</span>&gt; wt;  <span class="comment">// 长度 m</span></span><br></pre></td></tr></table></figure>
+
+<p>另一个点：Edge 结构体越大，内存带宽压力越大。把热点字段（to 和综合权重）单独放数组，其余按需查表。</p>
+<h3 id="5-3-一组实测数据"><a href="#5-3-一组实测数据" class="headerlink" title="5.3 一组实测数据"></a>5.3 一组实测数据</h3><p>节点数从一千到一万，边数约为节点数三倍，随机长度权重，百次查询取平均：</p>
+<table>
+<thead>
+<tr>
+<th>节点数</th>
+<th>边数</th>
+<th>朴素 Dijkstra</th>
+<th>堆优化</th>
+<th>A*（直线启发）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1,000</td>
+<td>3,000</td>
+<td>12 ms</td>
+<td>1.8 ms</td>
+<td>1.1 ms</td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>15,000</td>
+<td>310 ms</td>
+<td>11 ms</td>
+<td>6 ms</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>30,000</td>
+<td>1,280 ms</td>
+<td>26 ms</td>
+<td>13 ms</td>
+</tr>
+</tbody></table>
+<p>结论：</p>
+<ul>
+<li>堆优化收益随规模放大很快，别在小数据集上做性能判断。</li>
+<li>A* 收益约两倍，没有传说中那么神：路网稀疏、绕行多时启发下界很松。</li>
+<li><strong>单次查询快 ≠ 系统快</strong>。图只建一次放内存，查询复用；每次查询都重新读文件，算法优化全被抵消。</li>
+</ul>
+<h2 id="6-控制台程序也要好用"><a href="#6-控制台程序也要好用" class="headerlink" title="6. 控制台程序也要好用"></a>6. 控制台程序也要好用</h2><h3 id="6-1-菜单别写成一坨嵌套-switch"><a href="#6-1-菜单别写成一坨嵌套-switch" class="headerlink" title="6.1 菜单别写成一坨嵌套 switch"></a>6.1 菜单别写成一坨嵌套 switch</h3><p>把功能封装成函数，主循环只做分发，用命令表（<code>std::function</code>）存放；加功能只需新增函数 + 表里加一行。层级最多两级。</p>
+<figure class="not-prose highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">using</span> Cmd = std::function&lt;<span class="built_in">void</span>()&gt;;</span><br><span class="line">std::map&lt;<span class="type">int</span>, std::pair&lt;std::string, Cmd&gt;&gt; menu;</span><br><span class="line">menu[<span class="number">1</span>] = &#123;<span class="string">&quot;查询两点最短路径&quot;</span>, [&amp;]&#123; <span class="built_in">queryShortestPath</span>(); &#125;&#125;;</span><br><span class="line">menu[<span class="number">2</span>] = &#123;<span class="string">&quot;添加/删除道路&quot;</span>,     [&amp;]&#123; <span class="built_in">editRoad</span>(); &#125;&#125;;</span><br><span class="line">menu[<span class="number">3</span>] = &#123;<span class="string">&quot;查看路网统计&quot;</span>,       [&amp;]&#123; <span class="built_in">showStats</span>(); &#125;&#125;;</span><br><span class="line">menu[<span class="number">0</span>] = &#123;<span class="string">&quot;退出&quot;</span>,               [&amp;]&#123; running = <span class="literal">false</span>; &#125;&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>好处：菜单项和实现一一对应，测试可直接调函数。</p>
+<h3 id="6-2-文件格式要写死，读入要容错"><a href="#6-2-文件格式要写死，读入要容错" class="headerlink" title="6.2 文件格式要写死，读入要容错"></a>6.2 文件格式要写死，读入要容错</h3><p>约定格式（头 + 坐标 + 边表）：</p>
+<figure class="not-prose highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">n m          // 节点数、边数</span><br><span class="line">x0 y0        // 第 0 个节点的坐标</span><br><span class="line">...          // 共 n 行</span><br><span class="line">u v d t      // 起点、终点、距离(米)、时间(秒)</span><br><span class="line">...          // 共 m 行</span><br></pre></td></tr></table></figure>
+
+<p>读入必做三件事：检查文件打开成功、数量与声明一致、节点编号不越界。最后一条不做，<code>adj[u].push_back</code> 会越界写内存，可能当场崩也可能悄悄改坏数据。</p>
+<p><code>&gt;&gt;</code> 遇到格式错误会置 failbit，之后读取全失败；循环末尾 <code>fin.clear()</code> + 计数校验能省大量排查时间。</p>
+<h3 id="6-3-坐标与「看起来合理」的权重"><a href="#6-3-坐标与「看起来合理」的权重" class="headerlink" title="6.3 坐标与「看起来合理」的权重"></a>6.3 坐标与「看起来合理」的权重</h3><p>经纬度转平面距离：地球半径别写错单位（6371000 米）；三角函数吃弧度，经纬度先转弧度，否则距离会差几十倍。小范围可用「经度差 × cos(纬度) + 勾股定理」近似，城市尺度误差很小。</p>
+<p>跑通后挑一对节点核对：算出的距离如果比直线距离还短，肯定有问题——边权单位错，或有向边被当成无向边加了。</p>
+<h2 id="7-后续还能怎么长"><a href="#7-后续还能怎么长" class="headerlink" title="7. 后续还能怎么长"></a>7. 后续还能怎么长</h2><h3 id="7-1-实时路况：版本号失效缓存"><a href="#7-1-实时路况：版本号失效缓存" class="headerlink" title="7.1 实时路况：版本号失效缓存"></a>7.1 实时路况：版本号失效缓存</h3><p>每条边加可变的「路况系数」，查询时现算权重。若有缓存，简单可靠的办法是给整张图维护版本号：任何边权变化版本号 +1，缓存条目带版本号，不匹配就重算。毫秒级更新才需要考虑增量算法——课程设计 &#x2F; 个人项目基本用不上。</p>
+<h3 id="7-2-换乘与多模态：状态空间乘一个维度"><a href="#7-2-换乘与多模态：状态空间乘一个维度" class="headerlink" title="7.2 换乘与多模态：状态空间乘一个维度"></a>7.2 换乘与多模态：状态空间乘一个维度</h3><p>难点在「换乘」：同一地点的不同交通方式算一个节点还是多个？标准解法是状态扩成「(节点, 交通模式)」：同类模式之间是行驶边，不同模式之间是换乘边（步行时间、等待时间）。规模变成模式数倍，模型干净，算法不用改。模式数建议不超过三四种。</p>
+<h3 id="7-3-最小生成树与带约束最短路"><a href="#7-3-最小生成树与带约束最短路" class="headerlink" title="7.3 最小生成树与带约束最短路"></a>7.3 最小生成树与带约束最短路</h3><ul>
+<li>加一问「所有路口之间修路造价最低」→ 最小生成树。Prim 适合稠密图，Kruskal 适合稀疏图；路网稀疏，用 Kruskal。MST 和最短路径是两回事，别互相套结果。</li>
+<li>「总时间不超过 T 的前提下费用最低」→ 约束型最短路：约束少用分层图；维度多了是 NP 难，只能搜索 + 剪枝或近似。</li>
+</ul>
+<h2 id="8-最后一条习惯"><a href="#8-最后一条习惯" class="headerlink" title="8. 最后一条习惯"></a>8. 最后一条习惯</h2><p>每次改完算法，<strong>先跑一组小规模手算样例</strong>：5 个节点、6 条边，人工写下最短路径和距离，输出对不上就调。真实数据你根本不知道正确答案，只能靠猜；手算样例是唯一能确定「错了还是没错」的东西，值得那十分钟。</p>
+<hr>
+<div class="post-copyright">
+    <p><strong>文章作者：</strong>周传炽</p>
+    <p><strong>文章链接：</strong><a href="https://blog.csdn.net/weixin_33824385/article/details/170629222" target="_blank" rel="noopener noreferrer">https://blog.csdn.net/weixin_33824385/article/details/170629222</a></p>
+    <p><strong>版权说明：</strong>特别声明外，本博客所有文章均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 授权协议。转载请注明出处：<a href="https://xixi-cmd.github.io/">秋橙暮靄</a></p>
+</div>
+    </div>
+
+    <!-- Tags -->
+    
+    <div class="mt-8 flex flex-wrap gap-2">
+        
+        
+<a href="/tags/C/" class="tag-pill">
+    <svg class="size-3 text-text-subtle mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </svg>
+    C++
+    
+</a>
+
+        
+        
+<a href="/tags/%E7%AE%97%E6%B3%95/" class="tag-pill">
+    <svg class="size-3 text-text-subtle mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </svg>
+    算法
+    
+</a>
+
+        
+        
+<a href="/tags/%E5%9B%BE%E8%AE%BA/" class="tag-pill">
+    <svg class="size-3 text-text-subtle mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </svg>
+    图论
+    
+</a>
+
+        
+        
+<a href="/tags/Dijkstra/" class="tag-pill">
+    <svg class="size-3 text-text-subtle mr-2 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+        <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+    </svg>
+    Dijkstra
+    
+</a>
+
+        
+    </div>
+    
+
+    
+    <!-- Post Navigation: Hexo's page.prev = newer post, page.next = older post -->
+    <nav class="section-divider flex justify-between items-center text-sm md:text-base" aria-label="文章导航">
+        
+        <a href="/2026/12/23/Windows%E9%98%B2%E7%81%AB%E5%A2%99%E5%AE%9E%E8%AE%AD/" class="post-nav-link group text-left" title="Windows 防火墙实训：入站/出站规则拦截 ping 与指定 IP" aria-label="下一篇（更新）: Windows 防火墙实训：入站/出站规则拦截 ping 与指定 IP">
+             <span aria-hidden="true">&larr;</span>
+             <span class="post-nav-title">Windows 防火墙实训：入站/出站规则拦截 ping 与指定 IP</span>
+        </a>
+        
+
+        
+        <a href="/2026/04/22/vue-2/" class="post-nav-link group text-right" title="Vue的组件" aria-label="上一篇（更旧）: Vue的组件">
+            <span class="post-nav-title">Vue的组件</span>
+            <span aria-hidden="true">&rarr;</span>
+        </a>
+        
+    </nav>
+
+
+    
+    
+</article>
+
+
+            </main>
+
+            <footer class="section-divider site-footer" data-pagefind-ignore>
+    <div class="site-footer-meta text-center text-sm text-text-chrome leading-relaxed">
+        <p>&copy; <span class="oldstyle-nums">2026</span> 秋橙暮靄</p>
+        <p class="font-eng text-footnote tracking-wide opacity-90">Elegant theme by <a href="https://github.com/Acris/hexo-theme-shiro" target="_blank" rel="noopener noreferrer" class="link-chrome">Shiro</a> · Made by <a href="https://acris.me" target="_blank" rel="noopener noreferrer" class="link-chrome">Acris</a>
+                        with <span aria-label="love" title="love">❤️</span></p>
+    </div>
+</footer>
+
+        </div>
+
+        <!-- Note Text — decorative aside, not part of main content or footer -->
+        <aside class="mt-4 text-center" aria-hidden="true" role="presentation">
+            <p class="site-note font-title text-xs sm:text-sm text-text-subtle/70 tracking-note select-none" lang="ja">
+                白は、余白の名。
+            </p>
+        </aside>
+    </div>
+
+    
+    
+
+    <!-- Scripts -->
+    
+    
+    <script>
+        
+        (window.__shiro = window.__shiro || {}).i18n = window.__shiro.i18n || {};
+        
+        
+        
+        
+        (window.__shiro = window.__shiro || {}).i18n = window.__shiro.i18n || {};
+window.__shiro.i18n["clipboard"] = {"copied":"已复制","copy":"复制代码","failed":"复制失败"};
+        (window.__shiro = window.__shiro || {})["clipboardScript"] = "/js/clipboard.min.js?v=c4c96ae3";
+        
+    </script>
+    
+    
+    <script defer src="/js/runtime.min.js?v=c4cf3add"></script>
+    
+    <script defer src="/js/clipboard-bootstrap.min.js?v=95b68646"></script>
+    
+    <script defer src="/js/toc.min.js?v=8ec1c86f"></script>
+    
+    <script defer src="/js/progress.min.js?v=5cdbc0b3"></script>
+    
+    <script defer src="/js/theme-toggle.min.js?v=96dad201"></script>
+    
+    <script defer src="/js/mobile-menu.min.js?v=f6003010"></script>
+    
+    
+
+    
+
+<!-- hexo injector body_end start --><script defer src="/js/twikoo-loader.js"></script><script defer src="/js/custom.js"></script>
+<canvas id="Snow" class="snow-canvas" aria-hidden="true"></canvas>
+<script defer src="/js/snow.js"></script><!-- hexo injector body_end end -->  <script defer src="/relaxation/music/js/blog-navigation.js?v=1.0.7" data-player-path="/relaxation/music/" data-preload="true" data-hexo-mineradio-integration></script>
+</body>
+</html>

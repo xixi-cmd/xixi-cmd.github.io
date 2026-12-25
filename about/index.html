@@ -1,0 +1,668 @@
+<!doctype html>
+
+
+
+<html lang="zh-CN" class="h-full scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Hexo " />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+
+<link rel="prefetch" as="script" href="https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/lightgallery.min.js" />
+<link rel="prefetch" as="style" href="https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/css/lightgallery.min.css" />
+<link rel="prefetch" as="script" href="/js/lightgallery.min.js?v=28acbf30" />
+
+
+
+    
+    
+<script data-cfasync="false">
+;(() => {
+    // Progressive enhancement marker (mobile nav CSS uses html.js before paint).
+    document.documentElement.classList.add('js');
+    const shiro = (window.__shiro = window.__shiro || {});
+    const defaultTheme = "light";
+    shiro.themeDefault = defaultTheme;
+    
+    const states = defaultTheme === 'system' ? ['system', 'light', 'dark'] : ['light', 'dark'];
+    let saved;
+    try { saved = localStorage.getItem('theme'); } catch (_) {}
+    const state = saved && states.includes(saved) ? saved : defaultTheme;
+    const html = document.documentElement;
+    html.setAttribute('data-theme-state', state);
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    // Pagefind dark contract only when search is enabled.
+    const syncPagefindTheme = false;
+    shiro.searchEnabled = syncPagefindTheme;
+    // Single source for theme-toggle.js and system-follow listener.
+    const applyResolvedTheme = (dark) => {
+        html.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (syncPagefindTheme) {
+            if (dark) html.setAttribute('data-pf-theme', 'dark');
+            else html.removeAttribute('data-pf-theme');
+        }
+        html.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    shiro.applyResolvedTheme = applyResolvedTheme;
+    applyResolvedTheme(state === 'dark' || (state !== 'light' && darkQuery.matches));
+    if (defaultTheme === 'system') {
+        // Follow OS theme while in system mode even if the toggle script is absent.
+        const followSystem = () => {
+            if (html.getAttribute('data-theme-state') !== 'system') return;
+            applyResolvedTheme(darkQuery.matches);
+        };
+        if (darkQuery.addEventListener) darkQuery.addEventListener('change', followSystem);
+        else if (darkQuery.addListener) darkQuery.addListener(followSystem);
+    }
+    // Preloader skip: the session collection must contain this page's font-bundle URL.
+    const fontsReadyToken = "https://fonts.googleapis.com/css2?family=Cardo:wght@400;700\u0026family=Yuji+Syuku\u0026family=Zen+Old+Mincho:wght@400;600\u0026family=Cormorant+Garamond:wght@400;600\u0026family=Noto+Serif+SC:wght@400;600\u0026display=swap";
+    shiro.fontsReadyToken = fontsReadyToken;
+    try {
+        const storedFontsReady = sessionStorage.getItem('shiro:fonts-ready');
+        const readyFontTokens = storedFontsReady === fontsReadyToken
+            ? [storedFontsReady]
+            : JSON.parse(storedFontsReady || '[]');
+        if (
+            fontsReadyToken
+            && Array.isArray(readyFontTokens)
+            && readyFontTokens.indexOf(fontsReadyToken) !== -1
+        ) {
+            html.classList.add('shiro-preloader-done');
+        }
+    } catch (_) {}
+})();
+</script>
+
+    
+
+    
+
+
+
+
+
+
+
+
+<title>关于我 | 秋橙暮靄</title>
+
+
+<meta name="description" content="欢迎你来到我的博客^_^ 我是 ChenShang，大二小登 写代码时，总有一瓶 肥宅快乐水 🥤 陪着我。偶尔想跳绳，但大学让我变成了「躺平选手」😅 唯一讨厌的，就是大学的数学课 🙃 欢迎常来坐坐，一起交流，一起成长！ 🚀 GitHub X / Twitter 知乎 Bilibili 🧰 技能树 Git GitHub Python C / C++ Ps Photoshop DeepSeek..." />
+
+
+<meta name="author" content="ChenShang" />
+
+
+
+<meta property="og:title" content="关于我 | 秋橙暮靄" />
+
+<meta property="og:description" content="欢迎你来到我的博客^_^ 我是 ChenShang，大二小登 写代码时，总有一瓶 肥宅快乐水 🥤 陪着我。偶尔想跳绳，但大学让我变成了「躺平选手」😅 唯一讨厌的，就是大学的数学课 🙃 欢迎常来坐坐，一起交流，一起成长！ 🚀 GitHub X / Twitter 知乎 Bilibili 🧰 技能树 Git GitHub Python C / C++ Ps Photoshop DeepSeek..." />
+
+<meta property="og:url" content="https://xixi-cmd.github.io/about/index.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="秋橙暮靄" />
+
+
+<meta property="og:locale" content="zh_CN" />
+
+
+<meta property="og:image" content="https://xixi-cmd.github.io/images/mbti-enfp.jpg" />
+
+<meta property="og:image:alt" content="ENFP 快乐小狗" />
+
+
+
+<meta property="og:image:width" content="1260" />
+<meta property="og:image:height" content="1262" />
+
+
+
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="关于我 | 秋橙暮靄" />
+
+<meta name="twitter:description" content="欢迎你来到我的博客^_^ 我是 ChenShang，大二小登 写代码时，总有一瓶 肥宅快乐水 🥤 陪着我。偶尔想跳绳，但大学让我变成了「躺平选手」😅 唯一讨厌的，就是大学的数学课 🙃 欢迎常来坐坐，一起交流，一起成长！ 🚀 GitHub X / Twitter 知乎 Bilibili 🧰 技能树 Git GitHub Python C / C++ Ps Photoshop DeepSeek..." />
+
+
+<meta name="twitter:image" content="https://xixi-cmd.github.io/images/mbti-enfp.jpg" />
+
+<meta name="twitter:image:alt" content="ENFP 快乐小狗" />
+
+
+
+<link rel="canonical" href="https://xixi-cmd.github.io/about/index.html" />
+
+
+
+
+
+
+
+<link rel="icon" href="/favicon.svg" />
+
+
+
+
+    
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:wght@400;700&family=Yuji+Syuku&family=Zen+Old+Mincho:wght@400;600&family=Cormorant+Garamond:wght@400;600&family=Noto+Serif+SC:wght@400;600&display=swap" />
+
+<link rel="stylesheet" href="/css/style.min.css?v=70e89472">
+
+
+<link rel="stylesheet" href="/css/toc.min.css?v=d9987942">
+
+<script defer data-cfasync="false" src="/js/preloader.min.js?v=a3906902"></script>
+
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/style.css" /><!-- hexo injector head_end end --><link rel="alternate" href="/atom.xml" title="秋橙暮靄" type="application/atom+xml">
+  <link rel="stylesheet" href="/relaxation/music/css/blog-integration.css?v=1.0.7" data-hexo-mineradio-integration>
+</head>
+
+
+<body class="h-full fog-bg text-text-body" data-shiro-lightgallery="true">
+    <!-- Preloader: font CSS load + fonts.ready, or preloader.min.js deadline. -->
+    <div id="shiroPreloader" class="shiro-preloader" aria-hidden="true">
+        <div class="shiro-preloader-ripple" aria-hidden="true">
+            <span class="shiro-preloader-ring"></span>
+            <span class="shiro-preloader-ring"></span>
+        </div>
+    </div>
+    <a href="#main-content" class="shiro-skip-link">跳到正文</a>
+    
+    
+<svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+        <filter id="seal-roughness" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+        </filter>
+        <filter id="text-erosion">
+            <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="1" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" />
+        </filter>
+    </defs>
+</svg>
+
+    
+
+    
+    
+
+    <div class="min-h-full px-4 pt-14 pb-6 md:pb-5">
+
+        <!-- Paper Card -->
+        <div
+            class="paper mx-auto w-full max-w-4xl rounded-xl px-5 sm:px-8 md:px-12 lg:px-14 pt-10 pb-6 md:pt-12 md:pb-8">
+
+            
+
+
+<header data-pagefind-ignore>
+
+    <div class="flex items-start justify-center">
+        <div class="text-center">
+            <div class="relative inline-block">
+                
+                <p class="site-title">
+                    <a href="/">秋橙暮靄</a>
+                </p>
+                
+                <!-- Seal: Mathematically Centered -->
+                
+                <div
+                    class="absolute left-full top-1/2 -translate-y-1/2 ml-1 sm:ml-4 origin-left scale-75 sm:scale-110">
+                    
+<svg width="52" height="52" viewBox="0 0 100 100" aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg">
+    <path d="M15,12 Q50,5 85,12 Q95,50 88,88 Q50,95 12,88 Q5,50 15,12 Z"
+        fill="var(--color-seal-fill)" filter="url(#seal-roughness)" opacity="0.92" />
+    <text x="50" y="50" text-anchor="middle" dominant-baseline="central"
+        font-size="42" fill="var(--color-on-seal)" filter="url(#text-erosion)"
+        class="seal-text select-none">禪</text>
+</svg>
+
+                </div>
+                
+            </div>
+            
+            
+            
+            <div class="mt-3 sm:mt-4 flex items-center justify-center gap-2">
+                
+                
+                
+                <button id="themeToggle" type="button" class="focus-elegant header-pill-btn" aria-label="浅色" data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" disabled>
+                    
+<svg data-icon="system" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="2" y="3" width="20" height="14" rx="2" stroke-width="1.5"/>
+    <path d="M8 21h8M12 17v4" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+
+                    
+<svg data-icon="light" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" stroke-width="1.5"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
+
+                    
+<svg data-icon="dark" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+                </button>
+                
+                
+            </div>
+            
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+
+<nav class="mt-8 md:mt-10" aria-label="菜单" data-pagefind-ignore>
+    <!-- Mobile Toggle -->
+    <div class="flex items-center justify-center md:hidden">
+        
+        <button id="menuBtn" type="button"
+            class="focus-elegant inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-strong bg-paper/95 px-4 py-2 text-sm text-text-body shadow-xs"
+            aria-expanded="false" aria-controls="mobileMenu" disabled>
+            <span class="text-base leading-none tracking-widest">菜单</span>
+            
+<svg class="size-4 text-text-chrome transition-transform duration-200" id="menuChevron"
+    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd"
+        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08z"
+        clip-rule="evenodd" />
+</svg>
+
+        </button>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:block">
+        <ul class="nav-desktop flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base text-text-body px-4">
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/">首页</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/archives">归档</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/categories">分类</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/tags">标签</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/links">友情链接</a>
+</li>
+            
+            <li class="text-text-subtle select-none" role="separator" aria-hidden="true">/</li>
+            
+            
+            <li>
+
+
+<a class="nav-desktop-link focus-elegant rounded-md px-2 py-1 hover:text-seal transition-colors"
+    href="/about">关于</a>
+</li>
+            
+            
+        </ul>
+    </div>
+
+    <!-- Mobile Menu Panel: open without JS; html.js collapses before paint until toggled. -->
+    <div id="mobileMenu" class="menu-panel md:hidden mt-4" data-open="false">
+        <ul
+            class="mx-auto max-w-sm max-h-menu overflow-y-auto rounded-2xl border border-border-strong bg-paper/95 shadow-xs">
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/">首页</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/archives">归档</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/categories">分类</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/tags">标签</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/links">友情链接</a>
+</li>
+            
+            <li class="h-px bg-border-decorative" role="separator" aria-hidden="true"></li>
+            
+            
+            <li>
+
+
+<a class="focus-elegant block px-6 py-3 text-center text-text-body hover:text-seal hover:bg-seal/5 transition-colors"
+    href="/about">关于</a>
+</li>
+            
+            
+        </ul>
+    </div>
+    
+    <script data-cfasync="false">
+    if (document.documentElement.classList.contains('js')) {
+        var menuPanel = document.getElementById('mobileMenu');
+        if (menuPanel) menuPanel.inert = true;
+    }
+    </script>
+</nav>
+
+
+
+            <!-- Main Content -->
+            <main id="main-content" class="section-divider" tabindex="-1">
+                
+
+
+
+
+
+
+
+
+
+<article class="py-2">
+    <header class="text-center mb-8">
+        
+        <h1 class="page-title mb-4" data-pagefind-body data-pagefind-meta="title">
+            关于我
+        </h1>
+        
+    </header>
+
+    
+    
+<!-- Inline TOC (viewports below the `toc` breakpoint, where the fixed sidebar cannot fit beside the paper card).
+     html.js collapses the body before paint; toggle is disabled until toc.js binds. No-JS keeps body open. -->
+<nav id="tocInline" class="toc-inline toc:hidden mb-8" aria-label="目录" data-pagefind-ignore>
+    <button type="button" class="toc-toggle" aria-expanded="false" aria-controls="tocInlineBody" disabled>
+        <span class="toc-toggle-title">目录</span>
+        
+<svg class="toc-chevron size-4 text-text-chrome transition-transform duration-200"
+    viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fill-rule="evenodd"
+        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.21 8.29a.75.75 0 0 1 .02-1.08z"
+        clip-rule="evenodd" />
+</svg>
+
+    </button>
+    <div class="toc-body" id="tocInlineBody" data-open="false"><ul class="toc-list"><li class="toc-item" data-level="0"><a class="toc-link" href="#%E6%AC%A2%E8%BF%8E%E4%BD%A0%E6%9D%A5%E5%88%B0%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2_" data-target="欢迎你来到我的博客_">欢迎你来到我的博客^_^</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%F0%9F%A7%B0-%E6%8A%80%E8%83%BD%E6%A0%91" data-target="🧰-技能树">🧰 技能树</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%F0%9F%8F%B9%E6%88%91%E7%9A%84MBTI%E4%BA%BA%E6%A0%BC" data-target="🏹我的MBTI人格">🏹我的MBTI人格</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#enfp-%E5%BF%AB%E4%B9%90%E5%B0%8F%E7%8B%97" data-target="enfp-快乐小狗">ENFP · 快乐小狗</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%F0%9F%8E%B5-%E6%88%91%E7%9A%84%E4%BA%91%E9%9F%B3%E4%B9%90%E6%AD%8C%E5%8D%95" data-target="🎵-我的云音乐歌单">🎵 我的云音乐歌单</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%E6%9C%80%E6%96%B0%E6%96%87%E7%AB%A0" data-target="最新文章">最新文章</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%E6%B5%85%E8%B0%88c%E7%9A%84%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1" data-target="浅谈c的面向对象">浅谈C++的面向对象</a></li></ul></div>
+    
+    <script data-cfasync="false">
+    if (document.documentElement.classList.contains('js')) {
+        var tocBody = document.getElementById('tocInlineBody');
+        if (tocBody) tocBody.inert = true;
+    }
+    </script>
+</nav>
+
+<!-- Sidebar TOC (`toc` breakpoint and up; see --breakpoint-toc in source/css/_core/tokens.css) -->
+<nav id="tocSidebar" class="toc-sidebar hidden toc:block" aria-label="目录" data-pagefind-ignore>
+    <div class="toc-sidebar-inner">
+        <p class="toc-sidebar-title">目录</p>
+        <div class="toc-body"><ul class="toc-list"><li class="toc-item" data-level="0"><a class="toc-link" href="#%E6%AC%A2%E8%BF%8E%E4%BD%A0%E6%9D%A5%E5%88%B0%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2_" data-target="欢迎你来到我的博客_">欢迎你来到我的博客^_^</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%F0%9F%A7%B0-%E6%8A%80%E8%83%BD%E6%A0%91" data-target="🧰-技能树">🧰 技能树</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%F0%9F%8F%B9%E6%88%91%E7%9A%84MBTI%E4%BA%BA%E6%A0%BC" data-target="🏹我的MBTI人格">🏹我的MBTI人格</a><ul class="toc-list toc-list-nested"><li class="toc-item" data-level="1"><a class="toc-link" href="#enfp-%E5%BF%AB%E4%B9%90%E5%B0%8F%E7%8B%97" data-target="enfp-快乐小狗">ENFP · 快乐小狗</a></li></ul></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%F0%9F%8E%B5-%E6%88%91%E7%9A%84%E4%BA%91%E9%9F%B3%E4%B9%90%E6%AD%8C%E5%8D%95" data-target="🎵-我的云音乐歌单">🎵 我的云音乐歌单</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%E6%9C%80%E6%96%B0%E6%96%87%E7%AB%A0" data-target="最新文章">最新文章</a></li><li class="toc-item" data-level="0"><a class="toc-link" href="#%E6%B5%85%E8%B0%88c%E7%9A%84%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1" data-target="浅谈c的面向对象">浅谈C++的面向对象</a></li></ul></div>
+    </div>
+</nav>
+
+    
+
+    <div class="prose-shiro" data-pagefind-body>
+        <div class="home-info">
+  <img class="home-info-avatar" src="/images/avatar.jpg" alt="ChenShang 的头像" role="presentation" loading="lazy" decoding="async" width="1080" height="1080">
+  <div class="home-info-content">
+    <h2 class="home-info-title" id="欢迎你来到我的博客_">欢迎你来到我的博客^_^</h2>
+    <p>我是 ChenShang，大二小登</p>
+    <p>写代码时，总有一瓶 <strong>肥宅快乐水</strong> 🥤 陪着我。偶尔想跳绳，但大学让我变成了「躺平选手」😅</p>
+    <blockquote>唯一讨厌的，就是大学的数学课 🙃</blockquote>
+    <p><strong>欢迎常来坐坐，一起交流，一起成长！</strong> 🚀</p>
+    <div class="home-info-social">
+      <a href="https://github.com/xixi-cmd" title="My Github" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      <a href="https://x.com/LiLiyawen" title="X/Twitter" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X / Twitter</a>
+      <a href="https://www.zhihu.com/people/chenshang-53" title="知乎" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-zhihu" aria-hidden="true"></i> 知乎</a>
+      <a href="https://space.bilibili.com/580303442" title="Bilibili" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-bilibili" aria-hidden="true"></i> Bilibili</a>
+    </div>
+  </div>
+</div>
+
+<h2 id="🧰-技能树"><a href="#🧰-技能树" class="headerlink" title="🧰 技能树"></a>🧰 技能树</h2><div class="skills-marquee" aria-label="技能">
+  <div class="skills-track">
+    <span class="skill-chip"><i class="fa-brands fa-git-alt skill-ico skill-ico-git" aria-hidden="true"></i> Git</span>
+    <span class="skill-chip"><i class="fa-brands fa-github skill-ico skill-ico-github" aria-hidden="true"></i> GitHub</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/python.png" alt="" role="presentation" aria-hidden="true" decoding="async" width="200" height="200"> Python</span>
+    <span class="skill-chip"><i class="fa-solid fa-code skill-ico skill-ico-cpp" aria-hidden="true"></i> C / C++</span>
+    <span class="skill-chip"><span class="skill-badge skill-badge-ps">Ps</span> Photoshop</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/deepseek.png" alt="" role="presentation" aria-hidden="true" decoding="async" width="48" height="48"> DeepSeek</span>
+    <span class="skill-chip"><i class="fa-brands fa-html5 skill-ico skill-ico-html" aria-hidden="true"></i> HTML</span>
+    <span class="skill-chip"><i class="fa-brands fa-css3-alt skill-ico skill-ico-css" aria-hidden="true"></i> CSS</span>
+    <span class="skill-chip"><i class="fa-brands fa-js skill-ico skill-ico-js" aria-hidden="true"></i> JavaScript</span>
+    <span class="skill-chip"><i class="fa-brands fa-vuejs skill-ico skill-ico-vue" aria-hidden="true"></i> Vue</span>
+    <span class="skill-chip"><i class="fa-brands fa-linux skill-ico skill-ico-linux" aria-hidden="true"></i> Linux</span>
+    <span class="skill-chip"><i class="fa-brands fa-docker skill-ico skill-ico-docker" aria-hidden="true"></i> Docker</span>
+    <span class="skill-chip"><i class="fa-brands fa-markdown skill-ico skill-ico-markdown" aria-hidden="true"></i> Markdown</span>
+    <span class="skill-chip"><i class="fa-brands fa-git-alt skill-ico skill-ico-git" aria-hidden="true"></i> Git</span>
+    <span class="skill-chip"><i class="fa-brands fa-github skill-ico skill-ico-github" aria-hidden="true"></i> GitHub</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/python.png" alt="" role="presentation" aria-hidden="true" decoding="async" width="200" height="200"> Python</span>
+    <span class="skill-chip"><i class="fa-solid fa-code skill-ico skill-ico-cpp" aria-hidden="true"></i> C / C++</span>
+    <span class="skill-chip"><span class="skill-badge skill-badge-ps">Ps</span> Photoshop</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/deepseek.png" alt="" role="presentation" aria-hidden="true" decoding="async" width="48" height="48"> DeepSeek</span>
+    <span class="skill-chip"><i class="fa-brands fa-html5 skill-ico skill-ico-html" aria-hidden="true"></i> HTML</span>
+    <span class="skill-chip"><i class="fa-brands fa-css3-alt skill-ico skill-ico-css" aria-hidden="true"></i> CSS</span>
+    <span class="skill-chip"><i class="fa-brands fa-js skill-ico skill-ico-js" aria-hidden="true"></i> JavaScript</span>
+    <span class="skill-chip"><i class="fa-brands fa-vuejs skill-ico skill-ico-vue" aria-hidden="true"></i> Vue</span>
+    <span class="skill-chip"><i class="fa-brands fa-linux skill-ico skill-ico-linux" aria-hidden="true"></i> Linux</span>
+    <span class="skill-chip"><i class="fa-brands fa-docker skill-ico skill-ico-docker" aria-hidden="true"></i> Docker</span>
+    <span class="skill-chip"><i class="fa-brands fa-markdown skill-ico skill-ico-markdown" aria-hidden="true"></i> Markdown</span>
+  </div>
+  <div class="skills-track skills-track-reverse" aria-hidden="true">
+    <span class="skill-chip"><i class="fa-brands fa-git-alt skill-ico skill-ico-git"></i> Git</span>
+    <span class="skill-chip"><i class="fa-brands fa-github skill-ico skill-ico-github"></i> GitHub</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/python.png" alt="" role="presentation" decoding="async" width="200" height="200"> Python</span>
+    <span class="skill-chip"><i class="fa-solid fa-code skill-ico skill-ico-cpp"></i> C / C++</span>
+    <span class="skill-chip"><span class="skill-badge skill-badge-ps">Ps</span> Photoshop</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/deepseek.png" alt="" role="presentation" decoding="async" width="48" height="48"> DeepSeek</span>
+    <span class="skill-chip"><i class="fa-brands fa-html5 skill-ico skill-ico-html"></i> HTML</span>
+    <span class="skill-chip"><i class="fa-brands fa-css3-alt skill-ico skill-ico-css"></i> CSS</span>
+    <span class="skill-chip"><i class="fa-brands fa-js skill-ico skill-ico-js"></i> JavaScript</span>
+    <span class="skill-chip"><i class="fa-brands fa-vuejs skill-ico skill-ico-vue"></i> Vue</span>
+    <span class="skill-chip"><i class="fa-brands fa-linux skill-ico skill-ico-linux"></i> Linux</span>
+    <span class="skill-chip"><i class="fa-brands fa-docker skill-ico skill-ico-docker"></i> Docker</span>
+    <span class="skill-chip"><i class="fa-brands fa-markdown skill-ico skill-ico-markdown"></i> Markdown</span>
+    <span class="skill-chip"><i class="fa-brands fa-git-alt skill-ico skill-ico-git"></i> Git</span>
+    <span class="skill-chip"><i class="fa-brands fa-github skill-ico skill-ico-github"></i> GitHub</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/python.png" alt="" role="presentation" decoding="async" width="200" height="200"> Python</span>
+    <span class="skill-chip"><i class="fa-solid fa-code skill-ico skill-ico-cpp"></i> C / C++</span>
+    <span class="skill-chip"><span class="skill-badge skill-badge-ps">Ps</span> Photoshop</span>
+    <span class="skill-chip"><img class="skill-img" src="/images/skills/deepseek.png" alt="" role="presentation" decoding="async" width="48" height="48"> DeepSeek</span>
+    <span class="skill-chip"><i class="fa-brands fa-html5 skill-ico skill-ico-html"></i> HTML</span>
+    <span class="skill-chip"><i class="fa-brands fa-css3-alt skill-ico skill-ico-css"></i> CSS</span>
+    <span class="skill-chip"><i class="fa-brands fa-js skill-ico skill-ico-js"></i> JavaScript</span>
+    <span class="skill-chip"><i class="fa-brands fa-vuejs skill-ico skill-ico-vue"></i> Vue</span>
+    <span class="skill-chip"><i class="fa-brands fa-linux skill-ico skill-ico-linux"></i> Linux</span>
+    <span class="skill-chip"><i class="fa-brands fa-docker skill-ico skill-ico-docker"></i> Docker</span>
+    <span class="skill-chip"><i class="fa-brands fa-markdown skill-ico skill-ico-markdown"></i> Markdown</span>
+  </div>
+</div>
+
+<h2 id="🏹我的MBTI人格"><a href="#🏹我的MBTI人格" class="headerlink" title="🏹我的MBTI人格"></a>🏹我的MBTI人格</h2><div class="mbti-card">
+  <img class="mbti-img" src="/images/mbti-enfp.jpg" alt="ENFP 快乐小狗" loading="lazy" decoding="async" width="1260" height="1262">
+  <div class="mbti-info">
+    <h3 class="mbti-title" id="enfp-快乐小狗">ENFP · 快乐小狗</h3>
+    <p>我的 MBTI 是 <strong>ENFP</strong></p>
+    <p><strong>ENFP</strong> 是外向、直觉、情感、知觉型人格，通常被称为「快乐小狗」或「活动家」。</p>
+    <p>热情外向、充满想象力，善于发现可能性并感染他人。重视情感联结与个人价值，讨厌重复与束缚，常因兴趣转移而显得三分钟热度，但关键时刻极具创造力与共情力。</p>
+  </div>
+</div>
+
+<h2 id="🎵-我的云音乐歌单"><a href="#🎵-我的云音乐歌单" class="headerlink" title="🎵 我的云音乐歌单"></a>🎵 我的云音乐歌单</h2><div class="music-playlist">
+  <iframe
+    class="music-iframe"
+    title="我的网易云音乐歌单"
+    frameborder="0"
+    border="0"
+    marginwidth="0"
+    marginheight="0"
+    allow="autoplay"
+    loading="lazy"
+    width="100%"
+    height="450"
+    src="https://music.163.com/outchain/player?type=0&id=10085528215&auto=0&height=430"></iframe>
+  <p class="music-playlist-link"><a href="https://music.163.com/playlist?id=10085528215" target="_blank" rel="noopener noreferrer">在网易云音乐中打开歌单</a></p>
+</div>
+
+<hr>
+<h2 id="最新文章"><a href="#最新文章" class="headerlink" title="最新文章"></a>最新文章</h2><div class="first-entry">
+    <h2 class="first-entry-title" id="浅谈c的面向对象"><a href="https://xixi-cmd.github.io/2026/12/25/%E6%B5%85%E8%B0%88C++%E7%9A%84%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1/">浅谈C++的面向对象</a></h2>
+    <p class="first-entry-desc">一篇 C++ 面向对象的入门理解笔记：用 class 把数据和函数放在一起，通过对象封装接口，并用三角形类的例子演示面向对象的好处。</p>
+    <div class="first-entry-meta"><span>2026-12-25</span><span>ChenShang</span></div>
+</div>
+
+    </div>
+
+    <!-- Tags -->
+    
+
+    
+
+    
+    
+</article>
+
+
+            </main>
+
+            <footer class="section-divider site-footer" data-pagefind-ignore>
+    <div class="site-footer-meta text-center text-sm text-text-chrome leading-relaxed">
+        <p>&copy; <span class="oldstyle-nums">2026</span> 秋橙暮靄</p>
+        <p class="font-eng text-footnote tracking-wide opacity-90">Elegant theme by <a href="https://github.com/Acris/hexo-theme-shiro" target="_blank" rel="noopener noreferrer" class="link-chrome">Shiro</a> · Made by <a href="https://acris.me" target="_blank" rel="noopener noreferrer" class="link-chrome">Acris</a>
+                        with <span aria-label="love" title="love">❤️</span></p>
+    </div>
+</footer>
+
+        </div>
+
+        <!-- Note Text — decorative aside, not part of main content or footer -->
+        <aside class="mt-4 text-center" aria-hidden="true" role="presentation">
+            <p class="site-note font-title text-xs sm:text-sm text-text-subtle/70 tracking-note select-none" lang="ja">
+                白は、余白の名。
+            </p>
+        </aside>
+    </div>
+
+    
+    
+
+    <!-- Scripts -->
+    
+    
+    <script>
+        
+        (window.__shiro = window.__shiro || {}).i18n = window.__shiro.i18n || {};
+        
+        
+        
+        (window.__shiro = window.__shiro || {}).i18n = window.__shiro.i18n || {};
+window.__shiro.i18n["gallery"] = {"view_image":"查看图片","visit_source":"查看原始链接"};
+        (window.__shiro = window.__shiro || {})["lightgallery"] = {"css":"https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/css/lightgallery.min.css","js":"https://cdn.jsdelivr.net/npm/lightgallery@2.9.0/lightgallery.min.js","themeCss":"/css/lightgallery.min.css?v=6d7f41e6","cssIntegrity":"","jsIntegrity":"","script":"/js/lightgallery.min.js?v=28acbf30"};
+        
+        
+    </script>
+    
+    
+    <script defer src="/js/runtime.min.js?v=c4cf3add"></script>
+    
+    <script defer src="/js/lightgallery-bootstrap.min.js?v=2c692569"></script>
+    
+    <script defer src="/js/toc.min.js?v=8ec1c86f"></script>
+    
+    <script defer src="/js/theme-toggle.min.js?v=96dad201"></script>
+    
+    <script defer src="/js/mobile-menu.min.js?v=f6003010"></script>
+    
+    
+
+    
+
+<!-- hexo injector body_end start --><script defer src="/js/twikoo-loader.js"></script><script defer src="/js/custom.js"></script>
+<canvas id="Snow" class="snow-canvas" aria-hidden="true"></canvas>
+<script defer src="/js/snow.js"></script><!-- hexo injector body_end end -->  <script defer src="/relaxation/music/js/blog-navigation.js?v=1.0.7" data-player-path="/relaxation/music/" data-preload="true" data-hexo-mineradio-integration></script>
+</body>
+</html>
