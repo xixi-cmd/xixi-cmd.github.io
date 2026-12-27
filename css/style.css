@@ -1386,3 +1386,52 @@ html[data-theme="dark"] {
         animation: none;
     }
 }
+/* ==========================================================
+ * 友链页：按 tag 分类的导航 + 分组锚点
+ * ========================================================== */
+
+.friend-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.55rem;
+    margin: 0 0 1.9rem;
+}
+
+.friend-tags .friend-tags-link {
+    gap: 0.28rem;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.friend-tags .friend-tags-link:hover {
+    border-color: var(--color-seal);
+    background-color: color-mix(in srgb, var(--color-seal) 8%, var(--color-paper));
+    color: var(--color-seal);
+    transform: translateY(-1px);
+}
+
+.friend-tag-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.05rem;
+    padding: 0 0.28rem;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--color-text-chrome) 12%, transparent);
+    font-size: 0.64rem;
+    line-height: 1.5;
+    color: var(--color-text-chrome);
+}
+
+.friend-tags .friend-tags-link:hover .friend-tag-count {
+    background-color: color-mix(in srgb, var(--color-seal) 14%, transparent);
+    color: var(--color-seal);
+}
+
+.friend-group {
+    scroll-margin-top: 5rem;
+}
+/* 友链页已用顶部分类导航替代目录，隐藏主题自带的页面 TOC */
+body:has(.friend-tags) #tocInline,
+body:has(.friend-tags) #tocSidebar {
+    display: none;
+}
