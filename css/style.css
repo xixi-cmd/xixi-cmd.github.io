@@ -1841,3 +1841,48 @@ body:has(.friend-circle) #tocInline,
 body:has(.friend-circle) #tocSidebar {
     display: none;
 }
+/* ---- 朋友圈：单列列表（无封面、无顶部统计/头像条） ---- */
+.fc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.fc-card {
+    padding: 0.95rem 1.1rem 0.85rem;
+}
+
+.fc-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.fc-card-head .fc-card-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.fc-card-head .fc-unread {
+    position: static;
+    flex: none;
+    margin-left: auto;
+    box-shadow: none;
+}
+
+.fc-card .fc-card-excerpt {
+    margin-top: 0.4rem;
+}
+
+.fc-card-foot {
+    margin-top: 0.65rem;
+    padding: 0;
+}
+.fc-card .fc-card-excerpt {
+    margin: 0.4rem 0 0;
+}
