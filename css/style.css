@@ -1582,3 +1582,8 @@ body:has(.friend-tags) #tocSidebar {
         padding: 1rem 0;
     }
 }
+/* 好友链朋友圈：主题的 .prose-shiro img 会给图片加 margin-top，这里覆盖掉，保证头像与名字顶部对齐 */
+.friend-circle .fc-avatar,
+.friend-circle .fc-image {
+    margin: 0;
+}
