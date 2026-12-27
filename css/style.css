@@ -1587,3 +1587,18 @@ body:has(.friend-tags) #tocSidebar {
 .friend-circle .fc-image {
     margin: 0;
 }
+/* 透明底头像保持透明：不给图片加底色和描边；只有首字兜底才使用底色/描边 */
+.friend-circle .fc-avatar {
+    background-color: transparent;
+    border: none;
+}
+
+.friend-circle .fc-avatar-fallback {
+    background-color: var(--color-fog);
+    border: 1px solid var(--color-border-decorative);
+}
+
+/* 同一朋友连续多条的后续条目：与首条内容对齐、间距收紧 */
+.fc-item--cont {
+    padding-top: 0.6rem;
+}
