@@ -121,4 +121,22 @@
     catToTop.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+    // 友链朋友圈：把构建时的日期改成「x 分钟前 / x 小时前 / x 天前」
+    const fcTimes = document.querySelectorAll('.fc-time[data-time]');
+    if (fcTimes.length) {
+        const minute = 60 * 1000;
+        const hour = 60 * minute;
+        const day = 24 * hour;
+        fcTimes.forEach((el) => {
+            const t = new Date(el.getAttribute('data-time')).getTime();
+            if (!t || Number.isNaN(t)) return;
+            const diff = Date.now() - t;
+            let text = '';
+            if (diff >= 0 && diff < minute) text = '刚刚';
+            else if (diff < hour) text = Math.floor(diff / minute) + ' 分钟前';
+            else if (diff < day) text = Math.floor(diff / hour) + ' 小时前';
+            else if (diff < 30 * day) text = Math.floor(diff / day) + ' 天前';
+            if (text) el.textContent = text;
+        });
+    }
 })();

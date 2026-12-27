@@ -1435,3 +1435,150 @@ body:has(.friend-tags) #tocInline,
 body:has(.friend-tags) #tocSidebar {
     display: none;
 }
+/* ==========================================================
+ * 友链朋友圈（/circle/）：类似微信朋友圈的信息流
+ * ========================================================== */
+
+.friend-circle {
+    margin: 0.25rem 0 0;
+}
+
+.friend-circle-feed {
+    display: flex;
+    flex-direction: column;
+}
+
+.fc-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--color-border-decorative);
+}
+
+.fc-item:first-child {
+    padding-top: 0.35rem;
+}
+
+.fc-item:last-child {
+    border-bottom: none;
+}
+
+.fc-avatar-wrap {
+    flex: none;
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.fc-avatar {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    background-color: var(--color-fog);
+    border: 1px solid var(--color-border-decorative);
+}
+
+.fc-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--color-text-chrome);
+}
+
+.fc-main {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.fc-author {
+    align-self: flex-start;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-seal);
+    text-decoration: none;
+}
+
+.fc-author:hover {
+    text-decoration: underline;
+}
+
+.fc-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-text-heading);
+    text-decoration: none;
+}
+
+.fc-title:hover {
+    color: var(--color-seal);
+}
+
+.fc-summary {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--color-text-body);
+}
+
+.fc-image-link {
+    display: inline-block;
+    margin-top: 0.25rem;
+    max-width: 100%;
+}
+
+.fc-image {
+    display: block;
+    max-width: min(100%, 22rem);
+    max-height: 13rem;
+    border-radius: 0.45rem;
+    object-fit: cover;
+    border: 1px solid var(--color-border-decorative);
+}
+
+.fc-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.1rem;
+}
+
+.fc-time {
+    font-size: 0.72rem;
+    color: var(--color-text-subtle);
+}
+
+.fc-more {
+    font-size: 0.74rem;
+    color: var(--color-text-chrome);
+    text-decoration: none;
+}
+
+.fc-more:hover {
+    color: var(--color-seal);
+}
+
+.friend-circle-empty {
+    color: var(--color-text-chrome);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+@media (max-width: 640px) {
+    .fc-avatar-wrap,
+    .fc-avatar {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .fc-item {
+        gap: 0.6rem;
+        padding: 1rem 0;
+    }
+}
