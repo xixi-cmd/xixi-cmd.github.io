@@ -1898,6 +1898,6 @@ header:has(> .section-title),
     display: none;
 }
 
-article:not(:has(.post-copyright)) > header {
+article:not(:has(.post-copyright)) > header:has(> .page-title) {
     display: none;
 }
