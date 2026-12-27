@@ -139,4 +139,35 @@
             if (text) el.textContent = text;
         });
     }
+    // 友链朋友圈：未读标记（localStorage 记录已读，点开卡片后去掉「未读」）
+    const fcCards = document.querySelectorAll('.fc-card[data-read-key]');
+    if (fcCards.length) {
+        const READ_PREFIX = 'fc-read:';
+        let storage = null;
+        try {
+            storage = window.localStorage;
+        } catch (err) {
+            storage = null;
+        }
+        const isRead = (key) => {
+            try {
+                return !!storage && storage.getItem(READ_PREFIX + key) === '1';
+            } catch (err) {
+                return false;
+            }
+        };
+        fcCards.forEach((card) => {
+            const key = card.getAttribute('data-read-key');
+            const badge = card.querySelector('.fc-unread');
+            if (isRead(key) && badge) badge.remove();
+            card.addEventListener('click', () => {
+                try {
+                    if (storage) storage.setItem(READ_PREFIX + key, '1');
+                } catch (err) {
+                    /* ignore */
+                }
+                if (badge && badge.parentNode) badge.remove();
+            });
+        });
+    }
 })();

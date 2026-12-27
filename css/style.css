@@ -1602,3 +1602,242 @@ body:has(.friend-tags) #tocSidebar {
 .fc-item--cont {
     padding-top: 0.6rem;
 }
+/* ==========================================================
+ * 友链朋友圈 v2（参考 linyu.live/feeds.html 的聚合卡片风格）
+ * ========================================================== */
+
+.friend-circle {
+    margin: 0.25rem 0 0;
+}
+
+/* ---- 头部：FEEDS 统计 + 博友头像条 ---- */
+.fc-header {
+    text-align: center;
+    padding: 0.1rem 0 1.5rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px dashed var(--color-border-decorative);
+}
+
+.fc-header-top {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-chrome);
+}
+
+.fc-header-kicker {
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--color-seal);
+}
+
+.fc-header-count b {
+    margin-right: 0.18em;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+}
+
+.fc-header-desc {
+    margin: 0.55rem 0 0;
+    font-size: 0.86rem;
+    color: var(--color-text-body);
+}
+
+.fc-friends {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 1rem 0 0.55rem;
+}
+
+.fc-friend {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 50%;
+    background-color: transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.fc-friend:hover {
+    transform: translateY(-2px) scale(1.04);
+    border-color: var(--color-seal);
+}
+
+.fc-friend-avatar,
+.fc-friend-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-size: 0.7rem;
+    color: var(--color-text-chrome);
+}
+
+.fc-header-meta {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--color-text-subtle);
+}
+
+/* ---- 卡片网格 ---- */
+.fc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.fc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 0.85rem;
+    background-color: var(--color-paper);
+    text-decoration: none;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.fc-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-seal);
+    box-shadow: 0 8px 22px rgba(16, 24, 40, 0.07);
+}
+
+.fc-cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border-decorative);
+    background-color: var(--color-fog);
+}
+
+.fc-cover-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.fc-card:hover .fc-cover-img {
+    transform: scale(1.03);
+}
+
+.fc-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem 0.2rem;
+}
+
+.fc-card--nocover .fc-card-body {
+    padding-top: 1.7rem;
+}
+
+.fc-card-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--color-text-heading);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.fc-card:hover .fc-card-title {
+    color: var(--color-seal);
+}
+
+.fc-card-excerpt {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--color-text-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.fc-card-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.75rem 1rem 0.85rem;
+}
+
+.fc-card-avatar {
+    flex: none;
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: transparent;
+}
+
+.fc-card-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-decorative);
+    font-size: 0.62rem;
+    color: var(--color-text-chrome);
+}
+
+.fc-card-author {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-seal);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.fc-card-foot .fc-time {
+    margin-left: auto;
+    flex: none;
+    font-size: 0.7rem;
+    color: var(--color-text-subtle);
+}
+
+.fc-unread {
+    position: absolute;
+    top: 0.62rem;
+    right: 0.62rem;
+    padding: 0.06rem 0.45rem;
+    border-radius: 999px;
+    background-color: var(--color-seal);
+    color: var(--color-on-seal);
+    font-size: 0.62rem;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 720px) {
+    .fc-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+}
+/* 友链朋友圈页不显示主题自带的目录 */
+body:has(.friend-circle) #tocInline,
+body:has(.friend-circle) #tocSidebar {
+    display: none;
+}
