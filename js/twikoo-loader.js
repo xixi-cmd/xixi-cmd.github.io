@@ -17,9 +17,11 @@
         const article = document.querySelector('article');
         if (!article) return null;
 
-        // 文章页有 post-copyright；友链页有 links-hero。其他页面不显示评论
+        // 文章页有 post-copyright；友链页有 friend-tags / friend-group（或路径 /links/）。其他页面不显示评论
         const isPost = !!article.querySelector('.post-copyright');
-        const isLinks = !!article.querySelector('.links-hero');
+        const isLinks = !!article.querySelector('.friend-tags')
+            || !!article.querySelector('.friend-group')
+            || /^\/links(\/|$)/.test(window.location.pathname);
         if (!isPost && !isLinks) return null;
 
         const section = document.createElement('section');
