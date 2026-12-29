@@ -120,7 +120,7 @@
 <meta property="article:published_time" content="2026-04-20T16:00:00.000Z" />
 
 
-<meta property="article:modified_time" content="2026-04-23T16:58:06.000Z" />
+<meta property="article:modified_time" content="2026-12-29T20:46:56.090Z" />
 
 
 
@@ -142,7 +142,7 @@
 
 
 
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Python学习日记","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.weikecc.top/2026/04/21/Python_1/"},"description":"For循环 + While循环","datePublished":"2026-04-20T16:00:00.000Z","dateModified":"2026-04-23T16:58:06.000Z","author":{"@type":"Person","name":"ChenShang"},"publisher":{"@type":"Organization","name":"秋橙暮靄","logo":{"@type":"ImageObject","url":"https://blog.weikecc.top/favicon.svg","width":112,"height":112}},"keywords":"Python"}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Python学习日记","mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.weikecc.top/2026/04/21/Python_1/"},"description":"For循环 + While循环","datePublished":"2026-04-20T16:00:00.000Z","dateModified":"2026-12-29T20:46:56.090Z","author":{"@type":"Person","name":"ChenShang"},"publisher":{"@type":"Organization","name":"秋橙暮靄","logo":{"@type":"ImageObject","url":"https://blog.weikecc.top/favicon.svg","width":112,"height":112}},"keywords":"Python"}]</script>
 
 
 
@@ -473,7 +473,7 @@
 
 
 <article class="py-2">
-    <figure class="post-cover post-cover-post"><img src="https://i.imgs.ovh/2026/04/24/ZiEklH.webp" alt="Python学习日记" loading="eager" decoding="async" onerror="this.closest('.post-cover').remove()"></figure>
+    <figure class="post-cover post-cover-post"><img src="https://beeimg.us.ci/temp/45dae4c1ad0531041002e59be3ce74db.png" alt="Python学习日记" loading="eager" decoding="async" onerror="this.closest('.post-cover').remove()"></figure>
     <header class="text-center mb-8">
         
         <h1 class="page-title mb-4" data-pagefind-body data-pagefind-meta="title">
@@ -535,11 +535,11 @@
         <h3 id="语法-实例"><a href="#语法-实例" class="headerlink" title="语法 + 实例"></a>语法 + 实例</h3><figure class="not-prose highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, <span class="number">10</span>):</span><br><span class="line">  <span class="built_in">print</span>(<span class="string">&quot;这是第&quot;</span>, i, <span class="string">&quot;次循环&quot;</span>)</span><br><span class="line">  <span class="comment">#for循环的range函数从1到9（不包括10）循环</span></span><br><span class="line">  <span class="comment">#（a,b）是一个集合指的是集合&#123;i|0&lt;i&lt;10&#125; = [1,2,3,4,5,6,7,8,9]，而不是一个区间</span></span><br><span class="line">  <span class="keyword">if</span> i == <span class="number">5</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;这是第五次循环，跳出循环&quot;</span>)</span><br><span class="line">    <span class="keyword">break</span>  <span class="comment"># 当i等于5时，跳出循环</span></span><br><span class="line">  <span class="comment"># continue语句</span></span><br><span class="line">  <span class="keyword">if</span> i % <span class="number">2</span> == <span class="number">0</span>:</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;这是偶数，跳过&quot;</span>)</span><br><span class="line">    <span class="keyword">continue</span>  <span class="comment"># 当i是偶数时，跳过当前循环</span></span><br></pre></td></tr></table></figure>
 
 <h3 id="个人理解"><a href="#个人理解" class="headerlink" title="个人理解"></a>个人理解</h3><p>for循环在我看来可以看成是一个数列，可以是<a target="_blank" rel="noopener" href="https://zhida.zhihu.com/search?content_id=259165597&content_type=Article&match_order=1&q=%E7%AD%89%E6%AF%94%E6%95%B0%E5%88%97&zhida_source=entity">等比数列</a>，<a target="_blank" rel="noopener" href="https://zhida.zhihu.com/search?content_id=259165597&content_type=Article&match_order=1&q=%E7%AD%89%E5%B7%AE%E6%95%B0%E5%88%97&zhida_source=entity">等差数列</a>，<a target="_blank" rel="noopener" href="https://zhida.zhihu.com/search?content_id=259165597&content_type=Article&match_order=1&q=%E6%96%90%E6%B3%A2%E9%82%A3%E5%A5%91%E6%95%B0%E5%88%97&zhida_source=entity">斐波那契数列</a>等等，例如如果用for循环表示一个首项为2公比为2的等比数列，要怎么表示？</p>
-<p>首先第一步我们要定义一个首项，就是当 <strong><em>i&#x3D;&#x3D;1</em></strong> 的时候我们要把首项定义就像是这样</p>
+<p>首先第一步我们要定义一个首项，就是当 <em><strong>i&#x3D;&#x3D;1</strong></em> 的时候我们要把首项定义就像是这样</p>
 <figure class="not-prose highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">n = <span class="built_in">int</span>(<span class="built_in">input</span>(<span class="string">&quot;输入最后一个下标&quot;</span>))  <span class="comment">#输入最后一个下标</span></span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, n+<span class="number">1</span>):</span><br><span class="line">  <span class="keyword">if</span> i == <span class="number">1</span>:</span><br><span class="line">    a = <span class="number">2</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;这是第&quot;</span>, i, <span class="string">&quot;次循环&quot;</span> + <span class="string">&quot;本次循环定义数列的首项为&quot;</span>, a)</span><br></pre></td></tr></table></figure>
 
-<p>接下来就是公比，公比我们可以手动输入，参考等比数列的通项公式，我们发现最后公比的角标是**<em>n-1</em>**</p>
-<p><em><em>_因此在定义数列的时候，一定是2</em>(2_</em><em>(n-1))</em>*</p>
+<p>接下来就是公比，公比我们可以手动输入，参考等比数列的通项公式，我们发现最后公比的角标是<em><strong>n-1</strong></em></p>
+<p><strong><em>因此在定义数列的时候，一定是2*(2</em></strong>(n-1))**</p>
 <p>代码如下</p>
 <figure class="not-prose highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">n = <span class="built_in">int</span>(<span class="built_in">input</span>(<span class="string">&quot;输入最后一个下标&quot;</span>)) <span class="comment">#输入最后一个下标</span></span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, n+<span class="number">1</span>):</span><br><span class="line"> <span class="keyword">if</span> i == <span class="number">1</span>:</span><br><span class="line">    a = <span class="number">2</span></span><br><span class="line"> <span class="built_in">print</span>(<span class="string">&quot;这是第&quot;</span>, i, <span class="string">&quot;次循环&quot;</span> + <span class="string">&quot;本次循环定义数列的首项为&quot;</span>, a)</span><br><span class="line"> <span class="keyword">if</span> i == (n):</span><br><span class="line"> <span class="built_in">print</span>(<span class="string">&quot;这是最后一次循环，这一次循环会输出最后一项的结果为&quot;</span>, a*(<span class="number">2</span>**(n-<span class="number">1</span>)))</span><br></pre></td></tr></table></figure>
 
