@@ -2147,7 +2147,7 @@ html[data-theme="dark"] .volvelle {
 }
 
 /* ==========================================================
- * 文章封面图（front-matter: cover / banner） + 文章卡片浮起悬停
+ * 文章封面 + 首页文章卡片（样式对齐朋友圈卡片 .fc-card）
  * ========================================================== */
 
 .post-cover {
@@ -2158,92 +2158,98 @@ html[data-theme="dark"] .volvelle {
     max-width: 100%;
 }
 
-/* 封面图不裁剪、不拉伸：图片过大时按原始比例缩小 */
 .post-cover img {
     display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
 }
 
-/* 首页卡片封面：整块可点击进入文章 */
+/* 首页卡片封面：满宽 16:9 在卡片顶部，整块可点击进入文章 */
 .post-cover-link {
     display: block;
-    width: -moz-fit-content;
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
-    margin: 0 auto 1.15rem;
-    border-radius: 0.85rem;
+    margin: 0;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
 }
 
-.post-cover-link .post-cover {
+.post-cover-card {
+    aspect-ratio: 16 / 9;
     margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border-decorative);
+    border-radius: 0;
 }
 
-.post-cover-card img {
-    max-height: 250px;
+.post-cover-link:hover .post-cover img {
+    transform: scale(1.03);
 }
 
+/* 文章页封面：满宽 16:9 */
 .post-cover-post {
-    display: block;
-    width: -moz-fit-content;
-    width: fit-content;
+    aspect-ratio: 16 / 9;
+    width: 100%;
     max-width: 100%;
-    margin: 0 auto 1.6rem;
+    margin: 0 0 1.6rem;
 }
 
-.post-cover-post img {
-    max-height: 430px;
-}
-
-/* 悬停缩放 */
-.post-cover-link:hover .post-cover img,
 .post-cover-post:hover img {
-    transform: scale(1.055);
+    transform: scale(1.03);
 }
 
-.post-cover-link:hover .post-cover-card {
-    box-shadow: 0 14px 30px -16px rgba(43, 48, 54, 0.35), 0 4px 10px -4px rgba(43, 48, 54, 0.12);
-}
-
-/* 首页每篇文章区块：悬停浮起（贴合纸感的柔和新拟态阴影） */
-.post-card-lift {
-    border-radius: 1rem;
-    padding: 1rem 1.05rem;
-    margin: -0.5rem -1.05rem;
-    background-color: transparent;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.35s ease;
+/* 首页文章卡片：与朋友圈 .fc-card 一致的悬停效果 */
+.post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 1.25rem 0;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 0.85rem;
+    background-color: var(--color-paper);
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .post-card-lift:hover {
-        transform: translateY(-5px);
-        background-color: var(--color-paper);
-        box-shadow: 9px 9px 20px rgba(43, 48, 54, 0.09), -9px -9px 20px rgba(255, 255, 255, 0.85),
-            0 1px 3px rgba(43, 48, 54, 0.05);
+    .post-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-seal);
+        box-shadow: 0 8px 22px rgba(16, 24, 40, 0.07);
     }
 
-    html[data-theme='dark'] .post-card-lift:hover {
-        box-shadow: 10px 10px 22px rgba(0, 0, 0, 0.55), -8px -8px 18px rgba(255, 255, 255, 0.035),
-            0 1px 3px rgba(0, 0, 0, 0.35);
+    .post-card:hover h2,
+    .post-card:hover h2 a {
+        color: var(--color-seal);
     }
+}
+
+.post-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.1rem 1.25rem 1.3rem;
+}
+
+/* 卡片之间的原点分隔线去掉，改用卡片间距 */
+.post-card + .my-8[aria-hidden='true'] {
+    display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .post-cover img,
-    .post-card-lift {
+    .post-card {
         transition: none;
     }
 
     .post-cover-link:hover .post-cover img,
     .post-cover-post:hover img,
-    .post-card-lift:hover {
+    .post-card:hover {
         transform: none;
     }
 }
