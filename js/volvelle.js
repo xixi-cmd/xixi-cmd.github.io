@@ -557,6 +557,13 @@
                     }
                 }
 
+                fitText(text, base, weight, maxUnits) {
+                    const zoomed = base * (this.zoom || 1);
+                    const w = this.measure(String(text == null ? '' : text), zoomed, weight);
+                    if (!w || w <= maxUnits) return zoomed;
+                    return zoomed * (maxUnits / w);
+                }
+
                 updateFace() {
                     if (!this.open) {
                         this.askEl.hidden = true;
@@ -569,6 +576,7 @@
                         this.askEl.hidden = false;
                         this.valueEl.hidden = true;
                         this.noteEl.hidden = true;
+                        this.askEl.style.fontSize = this.fitText(this.t('question'), 19, 560, 106) + 'em';
                         return;
                     }
                     const item = this.items[this.aim.item];
@@ -578,9 +586,8 @@
                     this.noteEl.hidden = false;
                     this.valueEl.textContent = data.value;
                     this.noteEl.textContent = data.note;
-                    const vlen = data.value.length;
-                    const baseSize = vlen <= 3 ? 34 : vlen === 4 ? 27 : vlen <= 6 ? 22 : 18;
-                    this.valueEl.style.fontSize = baseSize * this.zoom + 'em';
+                    this.valueEl.style.fontSize = this.fitText(data.value, 28, 620, 116) + 'em';
+                    this.noteEl.style.fontSize = this.fitText(data.note, 12.5, 480, 124) + 'em';
                 }
 
                 /* ---------- 绘制 ---------- */
