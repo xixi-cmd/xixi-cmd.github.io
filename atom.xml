@@ -45,7 +45,7 @@
     <published>2026-12-22T16:00:00.000Z</published>
     <summary>一次 Windows 防火墙（WFAS）实训记录：开关防火墙、新建入站规则阻止外部 ping、出站规则阻断指定 IP，附命令行等价写法和结果验证。</summary>
     <title>Windows 防火墙实训：入站/出站规则拦截 ping 与指定 IP</title>
-    <updated>2026-12-24T16:51:36.400Z</updated>
+    <updated>2026-12-29T20:29:57.934Z</updated>
   </entry>
   <entry>
     <author>
