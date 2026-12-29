@@ -2147,7 +2147,7 @@ html[data-theme="dark"] .volvelle {
 }
 
 /* ==========================================================
- * 文章封面 + 首页文章卡片（样式对齐朋友圈卡片 .fc-card）
+ * 文章封面 + 首页文章卡片（悬停效果对齐友链 .friend-card）
  * ========================================================== */
 
 .post-cover {
@@ -2201,33 +2201,63 @@ html[data-theme="dark"] .volvelle {
     transform: scale(1.03);
 }
 
-/* 首页文章卡片：与朋友圈 .fc-card 一致的悬停效果 */
+/* 首页文章卡片：对齐友链 .friend-card 的悬停效果 */
 .post-card {
     position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    margin: 1.25rem 0;
+    margin: 0.35rem 0;
     border: 1px solid var(--color-border-decorative);
     border-radius: 0.85rem;
     background-color: var(--color-paper);
+    isolation: isolate;
     transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 友链卡片同款：顶部印章绿径向渐变，悬停淡入 */
+.post-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        240px circle at 50% 0%,
+        color-mix(in srgb, var(--color-seal) 10%, transparent),
+        transparent 72%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.post-card > .post-cover-link,
+.post-card .post-card-body {
+    position: relative;
+    z-index: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .post-card:hover {
         transform: translateY(-2px);
         border-color: var(--color-seal);
-        box-shadow: 0 8px 22px rgba(16, 24, 40, 0.07);
+        box-shadow:
+            0 10px 24px -14px rgba(0, 0, 0, 0.38),
+            0 2px 6px rgba(0, 0, 0, 0.1);
     }
 
-    .post-card:hover h2,
-    .post-card:hover h2 a {
-        color: var(--color-seal);
+    .post-card:hover::after {
+        opacity: 1;
     }
+}
+
+.post-card:has(a:focus-visible) {
+    outline: 2px solid var(--color-seal);
+    outline-offset: 3px;
 }
 
 .post-card-body {
@@ -2237,15 +2267,10 @@ html[data-theme="dark"] .volvelle {
     padding: 1.1rem 1.25rem 1.3rem;
 }
 
-/* 标题颜色过渡也做柔滑 */
-.post-card h2,
-.post-card h2 a {
-    transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .post-cover img,
-    .post-card {
+    .post-card,
+    .post-card::after {
         transition: none;
     }
 
