@@ -2145,3 +2145,38 @@ html[data-theme="dark"] .volvelle {
         transition: none;
     }
 }
+/* ==========================================================
+ * 文章封面图（front-matter: cover / banner）
+ * ========================================================== */
+
+.post-cover {
+    overflow: hidden;
+    border: 1px solid var(--color-border-decorative);
+    border-radius: 0.85rem;
+    background-color: var(--color-fog);
+}
+
+.post-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-cover-card {
+    margin: 0 0 1rem;
+    aspect-ratio: 16 / 7;
+}
+
+.post-cover-card img {
+    aspect-ratio: 16 / 7;
+}
+
+.post-cover-post {
+    margin: 0 0 1.6rem;
+    aspect-ratio: 21 / 9;
+}
+
+.post-cover-post img {
+    aspect-ratio: 21 / 9;
+}
