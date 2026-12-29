@@ -2154,7 +2154,8 @@ html[data-theme="dark"] .volvelle {
     overflow: hidden;
     border: 1px solid var(--color-border-decorative);
     border-radius: 0.85rem;
-    background-color: var(--color-fog);
+    /* 透明 PNG 保留透明效果：不铺底色 */
+    background-color: transparent;
     max-width: 100%;
 }
 
@@ -2163,7 +2164,7 @@ html[data-theme="dark"] .volvelle {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* 首页卡片封面：满宽 16:9 在卡片顶部，整块可点击进入文章 */
@@ -2211,9 +2212,9 @@ html[data-theme="dark"] .volvelle {
     border-radius: 0.85rem;
     background-color: var(--color-paper);
     transition:
-        transform 0.22s ease,
-        border-color 0.22s ease,
-        box-shadow 0.22s ease;
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2236,9 +2237,10 @@ html[data-theme="dark"] .volvelle {
     padding: 1.1rem 1.25rem 1.3rem;
 }
 
-/* 卡片之间的原点分隔线去掉，改用卡片间距 */
-.post-card + .my-8[aria-hidden='true'] {
-    display: none;
+/* 标题颜色过渡也做柔滑 */
+.post-card h2,
+.post-card h2 a {
+    transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
