@@ -346,4 +346,82 @@
             });
         }
     })();
+    // ------------------------------------------------------------
+    // 磁吸按钮（beUI MagneticButton 移植）
+    //   - 指针移入时按钮按 (相对中心偏移 × strength) 被吸向指针
+    //   - 离开后弹回原位；弹簧参数与 beUI 一致：stiffness 200 / damping 15 / mass 0.3
+    //   - 仅桌面（hover + 精细指针）且未开启减少动态效果时启用
+    // ------------------------------------------------------------
+    (function initMagnetic() {
+        if (!window.matchMedia) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        const SPRING_MOUSE = { stiffness: 200, damping: 15, mass: 0.3 };
+        const TARGETS = '.btn-ink, .header-pill-btn, .links-badge-link';
+
+        class Spring {
+            constructor(value = 0) {
+                this.value = value;
+                this.target = value;
+                this.velocity = 0;
+            }
+
+            step(dt, config) {
+                const force =
+                    -config.stiffness * (this.value - this.target) - config.damping * this.velocity;
+                this.velocity += (force / config.mass) * dt;
+                this.value += this.velocity * dt;
+                if (Math.abs(this.velocity) < 0.001 && Math.abs(this.value - this.target) < 0.001) {
+                    this.value = this.target;
+                    this.velocity = 0;
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        const magnets = [];
+        document.querySelectorAll(TARGETS).forEach((el) => {
+            if (el.dataset.magnetic === 'on' || el.closest('.volvelle')) return;
+            const wrapper = document.createElement('span');
+            wrapper.className = 'magnetic-wrap';
+            wrapper.style.display = 'inline-block';
+            wrapper.style.willChange = 'transform';
+            el.parentNode.insertBefore(wrapper, el);
+            wrapper.appendChild(el);
+            el.dataset.magnetic = 'on';
+
+            const strength = el.classList.contains('header-pill-btn') ? 0.4 : 0.3;
+            const x = new Spring(0);
+            const y = new Spring(0);
+
+            wrapper.addEventListener('pointermove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                x.target = (e.clientX - rect.left - rect.width / 2) * strength;
+                y.target = (e.clientY - rect.top - rect.height / 2) * strength;
+            });
+            wrapper.addEventListener('pointerleave', () => {
+                x.target = 0;
+                y.target = 0;
+            });
+
+            magnets.push({ wrapper, x, y });
+        });
+
+        if (!magnets.length) return;
+
+        let last = performance.now();
+        function frame(now) {
+            const dt = Math.min((now - last) / 1000, 0.05);
+            last = now;
+            for (const m of magnets) {
+                m.x.step(dt, SPRING_MOUSE);
+                m.y.step(dt, SPRING_MOUSE);
+                m.wrapper.style.transform = `translate3d(${m.x.value.toFixed(3)}px, ${m.y.value.toFixed(3)}px, 0)`;
+            }
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    })();
 })();
