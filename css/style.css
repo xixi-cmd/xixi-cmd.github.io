@@ -1963,3 +1963,185 @@ article:not(:has(.post-copyright)) > header:has(> .page-title) {
     color: var(--color-text-chrome);
     border: 1px solid var(--color-border-decorative);
 }
+/* ==========================================================
+ * Volvelle 右键圆盘菜单（站点集成版，颜色跟随主题变量）
+ * ========================================================== */
+
+.volvelle {
+    --v: min(62vw, 320px);
+    /* 透明度 10%：即 10% 透明 → opacity 0.9 */
+    --v-menu-opacity: 0.9;
+    --v-ring: color-mix(in srgb, var(--color-ink) 8%, var(--color-paper));
+    --v-text: var(--color-text-body);
+    --v-muted: var(--color-text-chrome);
+    --v-scale: color-mix(in srgb, var(--color-text-chrome) 38%, transparent);
+    --v-active: var(--color-seal);
+    --v-on-active: #ffffff;
+    --v-zoom: 1;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 80;
+    width: var(--v);
+    aspect-ratio: 1;
+    font-size: calc(var(--v) / 468);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    cursor: default;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+}
+
+html[data-theme="dark"] .volvelle {
+    --v-on-active: #14210f;
+}
+
+.volvelle[data-open] {
+    visibility: visible;
+    opacity: var(--v-menu-opacity);
+}
+
+.volvelle svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.volvelle .v-ticks {
+    fill: none;
+    stroke: var(--v-scale);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+}
+
+.volvelle .v-piece {
+    fill: var(--v-ring);
+}
+
+.volvelle .v-tone {
+    fill: var(--v-active);
+    pointer-events: none;
+}
+
+.volvelle .v-hub {
+    fill: var(--v-ring);
+}
+
+.volvelle .v-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--v-text);
+    pointer-events: none;
+    transition: fill 0.14s linear;
+}
+
+.volvelle .v-action-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--v-text);
+    pointer-events: none;
+    transition: fill 0.12s linear;
+}
+
+.volvelle .v-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.volvelle .v-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 25em;
+    line-height: 1;
+    color: var(--v-text);
+    opacity: 0;
+    transition: color 0.16s ease;
+}
+
+.volvelle .v-icon svg {
+    position: static;
+    display: block;
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.volvelle .v-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7em;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+}
+
+.volvelle[data-open] .v-face {
+    opacity: 1;
+}
+
+.volvelle .v-ask {
+    font-size: calc(21em * var(--v-zoom, 1));
+    font-weight: 560;
+    letter-spacing: -0.01em;
+}
+
+.volvelle .v-value {
+    font-size: calc(34em * var(--v-zoom, 1));
+    font-weight: 620;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--v-active);
+    font-variant-numeric: tabular-nums;
+}
+
+.volvelle .v-note {
+    font-size: calc(13em * var(--v-zoom, 1));
+    font-weight: 480;
+    color: var(--v-muted);
+}
+
+.volvelle .v-face [hidden] {
+    display: none;
+}
+
+.volvelle .v-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .volvelle .v-face,
+    .volvelle .v-icon {
+        transition: none;
+    }
+}

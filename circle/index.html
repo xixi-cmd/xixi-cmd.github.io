@@ -20,6 +20,11 @@
 <link rel="prefetch" as="script" href="/js/lightgallery.min.js?v=28acbf30" />
 
 
+<link rel="prefetch" as="style" href="/css/search.min.css?v=c845a359" />
+
+<link rel="prefetch" as="style" href="/pagefind/pagefind-component-ui.css" />
+<link rel="prefetch" as="script" href="/pagefind/pagefind-component-ui.js" />
+
 
     
     
@@ -39,7 +44,7 @@
     html.setAttribute('data-theme-state', state);
     const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
     // Pagefind dark contract only when search is enabled.
-    const syncPagefindTheme = false;
+    const syncPagefindTheme = true;
     shiro.searchEnabled = syncPagefindTheme;
     // Single source for theme-toggle.js and system-follow listener.
     const applyResolvedTheme = (dark) => {
@@ -253,6 +258,16 @@
 
                 </button>
                 
+                
+                
+                <button id="searchToggle" type="button" class="focus-elegant header-pill-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="搜索" disabled>
+                    
+<svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="M21 21l-4.35-4.35"></path>
+</svg>
+
+                </button>
                 
             </div>
             
@@ -679,7 +694,7 @@
     <span class="fc-unread">未读</span>
   </div>
   <p class="fc-card-excerpt">辞职两月，一直在寻找工作的路上，但也不能没有其他事情做。前几天，大学的班长联系我，有一位从部队退伍回来的同学，正在天津某教培担任教师，让我帮忙做一个辅助他们线下班教学的软件，还有钱拿。我说行啊，我正好也没事情做，我最热爱的就是用自己的知识给…</p>
-  <div class="fc-card-labels"><span class="fc-label fc-label-cat">小记</span><span class="fc-label fc-label-tag">#开发</span></div>
+  <div class="fc-card-labels"><span class="fc-label fc-label-cat">小记</span><span class="fc-label fc-label-tag">#开发</span><span class="fc-label fc-label-tag">## 开发</span></div>
   <div class="fc-card-foot">
     <img class="fc-card-avatar" src="https://cn.cravatar.com/avatar/2841d29eeabab633ae116c7b2c97e3bf?size=512" alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
     <span class="fc-card-author">棋</span>
@@ -697,19 +712,6 @@
     <img class="fc-card-avatar" src="https://cdn.jsdelivr.net/npm/imaegoo/avatar.jpg" alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
     <span class="fc-card-author">iMaeGoo&#39;s Blog</span>
     <time class="fc-time" data-time="2026-11-30T14:00:00.000Z" datetime="2026-11-30T14:00:00.000Z">2026-11-30</time>
-  </div>
-</a>
-<a class="fc-card" href="https://linyu.live/archives/188.html" target="_blank" rel="noopener noreferrer" data-read-key="https://linyu.live/archives/188.html">
-  <div class="fc-card-head">
-    <span class="fc-card-title">编辑器短代码速查手册</span>
-    <span class="fc-unread">未读</span>
-  </div>
-  <p class="fc-card-excerpt">Cuteen 编辑器功能速查手册（语法 + 实际效果）给自己留的底。编辑器工具栏 40 个按钮全部收录，每个功能独立一节：代码块里是可复制的语法，紧跟着的就是写活的实际效果，直接可以看渲染结果。...</p>
-  <div class="fc-card-labels"><span class="fc-label fc-label-tag">#随笔</span><span class="fc-label fc-label-tag">#技术笔记</span></div>
-  <div class="fc-card-foot">
-    <img class="fc-card-avatar" src="https://linyu.live/logo.webp" alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
-    <span class="fc-card-author">林间随笔</span>
-    <time class="fc-time" data-time="2026-11-29T08:11:00.000Z" datetime="2026-11-29T08:11:00.000Z">2026-11-29</time>
   </div>
 </a>
   </div>
@@ -748,6 +750,23 @@
 
     
     
+    
+    <div class="shiro-search-components" data-pagefind-ignore>
+        <pagefind-config bundle-path="/pagefind/" base-url="/"></pagefind-config>
+        <pagefind-modal reset-on-close>
+            <pagefind-modal-header>
+                <pagefind-input placeholder="搜索文章…"></pagefind-input>
+            </pagefind-modal-header>
+            <pagefind-modal-body>
+                <pagefind-summary></pagefind-summary>
+                <pagefind-results></pagefind-results>
+            </pagefind-modal-body>
+            <pagefind-modal-footer>
+                <pagefind-keyboard-hints></pagefind-keyboard-hints>
+            </pagefind-modal-footer>
+        </pagefind-modal>
+    </div>
+    
 
     <!-- Scripts -->
     
@@ -756,6 +775,9 @@
         
         (window.__shiro = window.__shiro || {}).i18n = window.__shiro.i18n || {};
         
+        
+        (window.__shiro = window.__shiro || {})["pagefindBase"] = "/pagefind/";
+        (window.__shiro = window.__shiro || {})["searchCss"] = "/css/search.min.css?v=c845a359";
         
         
         (window.__shiro = window.__shiro || {}).i18n = window.__shiro.i18n || {};
@@ -768,6 +790,8 @@ window.__shiro.i18n["gallery"] = {"view_image":"查看图片","visit_source":"�
     
     <script defer src="/js/runtime.min.js?v=c4cf3add"></script>
     
+    <script defer src="/js/search-bootstrap.min.js?v=0a2a2647"></script>
+    
     <script defer src="/js/lightgallery-bootstrap.min.js?v=2c692569"></script>
     
     <script defer src="/js/theme-toggle.min.js?v=96dad201"></script>
@@ -778,7 +802,8 @@ window.__shiro.i18n["gallery"] = {"view_image":"查看图片","visit_source":"�
 
     
 
-<!-- hexo injector body_end start --><script defer src="/js/twikoo-loader.js"></script><script defer src="/js/custom.js"></script>
+<!-- hexo injector body_end start --><script defer src="/js/twikoo-loader.js"></script><script defer src="/js/volvelle.js"></script>
+<script defer src="/js/custom.js"></script>
 <canvas id="Snow" class="snow-canvas" aria-hidden="true"></canvas>
 <script defer src="/js/snow.js"></script><!-- hexo injector body_end end -->  <script defer src="/relaxation/music/js/blog-navigation.js?v=1.0.7" data-player-path="/relaxation/music/" data-preload="true" data-hexo-mineradio-integration></script>
 </body>

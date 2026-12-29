@@ -170,4 +170,180 @@
             });
         });
     }
+    // ------------------------------------------------------------
+    // Volvelle 右键圆盘菜单（站点版）
+    //   - 右键在鼠标位置打开，Esc / 点击空白关闭；输入框内保留浏览器原生菜单
+    //   - 仅在桌面（有 hover 的精细指针）启用
+    // ------------------------------------------------------------
+    (function initVolvelle() {
+        if (typeof window.Volvelle !== 'function') return;
+        if (!window.matchMedia) return;
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        const ICONS = {
+            search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+            theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/>',
+            index: '<path d="M12 6.8C9.9 5.2 7.5 4.4 4.8 4.4V18c2.7 0 5.1.8 7.2 2.4 2.1-1.6 4.5-2.4 7.2-2.4V4.4c-2.7 0-5.1.8-7.2 2.4z"/><path d="M12 6.8v13.6"/>',
+            links: '<path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
+            mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>',
+            about: '<circle cx="12" cy="8.2" r="3.6"/><path d="M4.5 20c.8-3.6 3.7-5.6 7.5-5.6s6.7 2 7.5 5.6"/>'
+        };
+
+        const a = (name, value, note) => ({ name, value, note });
+        const THEME_LABELS = { light: '浅色', dark: '深色', system: '跟随系统' };
+
+        function readThemeState() {
+            try {
+                const s = localStorage.getItem('theme');
+                if (s === 'light' || s === 'dark' || s === 'system') return s;
+            } catch (err) {
+                /* ignore */
+            }
+            const s = document.documentElement.getAttribute('data-theme-state');
+            if (s === 'light' || s === 'dark' || s === 'system') return s;
+            const def = (window.__shiro && window.__shiro.themeDefault) || 'system';
+            return def === 'light' || def === 'dark' ? def : 'system';
+        }
+
+        const items = [
+            { id: 'search', name: '搜索', key: 'S', icon: ICONS.search, value: '搜索', note: '文章、标签、分类', actions: [] },
+            {
+                id: 'theme', name: '主题', key: 'T', icon: ICONS.theme, value: '跟随系统', note: '当前外观',
+                actions: [
+                    a('浅色', 'Light', '白昼模式'),
+                    a('深色', 'Dark', '黑夜模式'),
+                    a('跟随系统', 'Auto', '跟随系统')
+                ]
+            },
+            {
+                id: 'index', name: '目录', key: 'I', icon: ICONS.index, value: '目录', note: '归档 · 分类 · 标签',
+                actions: [
+                    a('归档', '全部', '按年归档'),
+                    a('分类', '全部', '含子分类树'),
+                    a('标签', '全部', '标签云')
+                ]
+            },
+            {
+                id: 'links', name: '友链', key: 'L', icon: ICONS.links, value: '友链', note: '友链与朋友圈',
+                actions: [
+                    a('朋友圈', '最新', '近 30 天动态'),
+                    a('列表', '全部', '友链列表'),
+                    a('申请', '申请', '留言申请')
+                ]
+            },
+            { id: 'mail', name: '邮件', key: 'E', icon: ICONS.mail, value: '写信', note: '3225454747@qq.com', actions: [] },
+            {
+                id: 'about', name: '关于', key: 'O', icon: ICONS.about, value: 'ChenShang', note: '关于本站',
+                actions: [
+                    a('关于我', '关于', '个人介绍'),
+                    a('RSS', '订阅', 'atom.xml'),
+                    a('GitHub', '源码', 'github.com')
+                ]
+            }
+        ];
+
+        const themeItem = items.find((it) => it.id === 'theme');
+        if (themeItem) themeItem.value = THEME_LABELS[readThemeState()] || '跟随系统';
+
+        function applyTheme(state) {
+            const html = document.documentElement;
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const dark = state === 'dark' || (state !== 'light' && prefersDark);
+            try {
+                localStorage.setItem('theme', state);
+            } catch (err) {
+                /* ignore */
+            }
+            html.setAttribute('data-theme', dark ? 'dark' : 'light');
+            html.setAttribute('data-theme-state', state);
+            if (window.__shiro && window.__shiro.searchEnabled) {
+                if (dark) html.setAttribute('data-pf-theme', 'dark');
+                else html.removeAttribute('data-pf-theme');
+            }
+            html.style.colorScheme = dark ? 'dark' : 'light';
+            const btn = document.getElementById('themeToggle');
+            if (btn) {
+                const label = btn.dataset['label' + state.charAt(0).toUpperCase() + state.slice(1)];
+                if (label) btn.setAttribute('aria-label', label);
+            }
+            if (themeItem) themeItem.value = THEME_LABELS[state] || '跟随系统';
+            if (window.__siteVolvelle) window.__siteVolvelle.updateFace();
+        }
+
+        function openSearch() {
+            const btn = document.getElementById('searchToggle');
+            if (btn) btn.click();
+        }
+
+        function navigate(url) {
+            window.location.href = url;
+        }
+
+        function openUrl(url) {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        const root = document.createElement('div');
+        root.className = 'volvelle';
+        root.id = 'site-volvelle';
+        document.body.appendChild(root);
+
+        window.__siteVolvelle = new window.Volvelle(root, {
+            items,
+            defaultValue: 'search',
+            labels: {
+                trigger: '{name}。打开圆盘菜单',
+                question: '去哪里？',
+                space: '空格',
+                menu: '选择目的地',
+                instructions: '左右切换工具，上下浏览动作。回车选择，Esc 取消。'
+            },
+            ignoreContextMenu(e) {
+                const target = e.target instanceof Element ? e.target : null;
+                if (!target) return false;
+                return !!target.closest('input, textarea, select, [contenteditable="true"]');
+            },
+            onChoose(item, action) {
+                const act = action ? action.name : null;
+                switch (item.id) {
+                    case 'search':
+                        openSearch();
+                        break;
+                    case 'theme': {
+                        const state =
+                            act === '浅色' ? 'light' : act === '深色' ? 'dark' : act === '跟随系统' ? 'system' : readThemeState();
+                        applyTheme(state);
+                        break;
+                    }
+                    case 'index':
+                        if (act === '分类') navigate('/categories/');
+                        else if (act === '标签') navigate('/tags/');
+                        else navigate('/archives/');
+                        break;
+                    case 'links':
+                        if (act === '朋友圈') navigate('/circle/');
+                        else if (act === '申请') navigate('/links/#addlink');
+                        else navigate('/links/');
+                        break;
+                    case 'mail':
+                        window.location.href = 'mailto:3225454747@qq.com';
+                        break;
+                    case 'about':
+                        if (act === 'RSS') openUrl('/atom.xml');
+                        else if (act === 'GitHub') openUrl('https://github.com/xixi-cmd');
+                        else navigate('/about/');
+                        break;
+                }
+            }
+        });
+
+        const toggleBtn = document.getElementById('themeToggle');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                setTimeout(() => {
+                    if (themeItem) themeItem.value = THEME_LABELS[readThemeState()] || '跟随系统';
+                }, 0);
+            });
+        }
+    })();
 })();
